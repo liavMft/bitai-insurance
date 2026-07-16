@@ -1,4 +1,5 @@
 using BitAi.Insurance.Web.Data;
+using BitAi.Insurance.Web.Helpers;
 using BitAi.Insurance.Web.Models;
 using Dapper;
 using Microsoft.AspNetCore.Mvc;
@@ -38,19 +39,19 @@ namespace BitAi.Insurance.Web.Controllers
             if (string.IsNullOrWhiteSpace(request.DriverFullName) || string.IsNullOrWhiteSpace(request.DriverPhone))
             {
                 _logger.LogWarning("[{CorrelationId}] Insurance request missing driver full name or phone. Plate: {Plate}",
-                    correlationId, request.CarPlateNumber);
+                    correlationId, LogSanitizer.Sanitize(request.CarPlateNumber));
                 return BadRequest("Driver full name and phone are required.");
             }
 
             if (string.IsNullOrWhiteSpace(request.CoverageType))
             {
                 _logger.LogWarning("[{CorrelationId}] Insurance request missing coverage type. Plate: {Plate}",
-                    correlationId, request.CarPlateNumber);
+                    correlationId, LogSanitizer.Sanitize(request.CarPlateNumber));
                 return BadRequest("Coverage type is required.");
             }
 
             _logger.LogInformation("[{CorrelationId}] Saving insurance request for plate {Plate}, driver {Driver}, coverage {Coverage}",
-                correlationId, request.CarPlateNumber, request.DriverFullName, request.CoverageType);
+                correlationId, LogSanitizer.Sanitize(request.CarPlateNumber), LogSanitizer.Sanitize(request.DriverFullName), LogSanitizer.Sanitize(request.CoverageType));
 
             const string sql = @"
                 INSERT INTO ""BitAi"".car_insurance_requests
@@ -73,7 +74,7 @@ namespace BitAi.Insurance.Web.Controllers
             var id = await conn.ExecuteScalarAsync<long>(sql, request);
 
             _logger.LogInformation("[{CorrelationId}] Insurance request saved successfully. ID: {Id}, Plate: {Plate}",
-                correlationId, id, request.CarPlateNumber);
+                correlationId, id, LogSanitizer.Sanitize(request.CarPlateNumber));
 
             return Ok(new { success = true, id });
         }

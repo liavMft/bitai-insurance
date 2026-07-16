@@ -1,4 +1,5 @@
 using BitAi.Insurance.Web.Data;
+using BitAi.Insurance.Web.Helpers;
 using BitAi.Insurance.Web.Middleware;
 using Serilog;
 using Serilog.Events;
@@ -56,7 +57,9 @@ try
                 var correlationId = context.Items["CorrelationId"]?.ToString() ?? "unknown";
                 logger.LogError(exceptionHandlerFeature.Error,
                     "[{CorrelationId}] Unhandled exception on {Method} {Path}",
-                    correlationId, context.Request.Method, context.Request.Path);
+                    correlationId,
+                    LogSanitizer.Sanitize(context.Request.Method),
+                    LogSanitizer.Sanitize(context.Request.Path));
             }
 
             context.Response.StatusCode = 500;

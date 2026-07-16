@@ -1,3 +1,4 @@
+using BitAi.Insurance.Web.Helpers;
 using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
 
@@ -42,7 +43,7 @@ namespace BitAi.Insurance.Web.Controllers
             }
 
             var url = $"{baseUrl}?resource_id={resourceId}&limit=1&q={Uri.EscapeDataString(plate)}";
-            _logger.LogInformation("[{CorrelationId}] Fetching vehicle data for plate {Plate}", correlationId, plate);
+            _logger.LogInformation("[{CorrelationId}] Fetching vehicle data for plate {Plate}", correlationId, LogSanitizer.Sanitize(plate));
 
             HttpResponseMessage response;
             try
@@ -52,14 +53,14 @@ namespace BitAi.Insurance.Web.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "[{CorrelationId}] External vehicle API call failed for plate {Plate}", correlationId, plate);
+                _logger.LogError(ex, "[{CorrelationId}] External vehicle API call failed for plate {Plate}", correlationId, LogSanitizer.Sanitize(plate));
                 return StatusCode(502, "Failed to connect to vehicle data service.");
             }
 
             if (!response.IsSuccessStatusCode)
             {
                 _logger.LogWarning("[{CorrelationId}] Vehicle API returned non-success status {Status} for plate {Plate}",
-                    correlationId, (int)response.StatusCode, plate);
+                    correlationId, (int)response.StatusCode, LogSanitizer.Sanitize(plate));
                 return StatusCode((int)response.StatusCode, "Failed to fetch vehicle data.");
             }
 
@@ -74,7 +75,7 @@ namespace BitAi.Insurance.Web.Controllers
                     !result.TryGetProperty("records", out var records) ||
                     records.GetArrayLength() == 0)
                 {
-                    _logger.LogInformation("[{CorrelationId}] No vehicle found for plate {Plate}", correlationId, plate);
+                    _logger.LogInformation("[{CorrelationId}] No vehicle found for plate {Plate}", correlationId, LogSanitizer.Sanitize(plate));
                     return NotFound(new { found = false });
                 }
 
@@ -86,7 +87,7 @@ namespace BitAi.Insurance.Web.Controllers
                 string? type = rec.TryGetProperty("sug_rechev_nm", out var t) ? t.GetString() : null;
 
                 _logger.LogInformation("[{CorrelationId}] Vehicle found for plate {Plate}: {Manufacturer} {Model} ({Year})",
-                    correlationId, plate, manufacturer, model, year);
+                    correlationId, LogSanitizer.Sanitize(plate), LogSanitizer.Sanitize(manufacturer), LogSanitizer.Sanitize(model), year);
 
                 return Ok(new
                 {
@@ -100,7 +101,7 @@ namespace BitAi.Insurance.Web.Controllers
             }
             catch (JsonException ex)
             {
-                _logger.LogError(ex, "[{CorrelationId}] Failed to parse vehicle API response for plate {Plate}", correlationId, plate);
+                _logger.LogError(ex, "[{CorrelationId}] Failed to parse vehicle API response for plate {Plate}", correlationId, LogSanitizer.Sanitize(plate));
                 return StatusCode(502, "Invalid response from vehicle data service.");
             }
         }
