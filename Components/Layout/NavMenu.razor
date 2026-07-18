@@ -1,0 +1,30 @@
+@inject NavigationManager NavigationManager
+
+<FluentNavMenu Width="250" Title="BitAi Navigation" CollapsibleButton="true">
+
+    <FluentNavLink Href="/"
+                   Match="NavLinkMatch.All"
+                   Icon="@(new Regular.Size20.PeopleTeam())"
+                   IconColor="Microsoft.FluentUI.AspNetCore.Components.Color.Accent">
+        סוכנים
+    </FluentNavLink>
+
+    <FluentNavLink Href="/insured"
+                   Icon="@(new Regular.Size20.VehicleCar())"
+                   IconColor="Microsoft.FluentUI.AspNetCore.Components.Color.Accent">
+        מבוטחים
+    </FluentNavLink>
+
+    <FluentNavLink Href="/counter"
+                   Icon="@(new Regular.Size20.NumberSymbol())"
+                   IconColor="Microsoft.FluentUI.AspNetCore.Components.Color.Accent">
+        Counter
+    </FluentNavLink>
+
+    <FluentNavLink Href="/weather"
+                   Icon="@(new Regular.Size20.WeatherPartlyCloudyDay())"
+                   IconColor="Microsoft.FluentUI.AspNetCore.Components.Color.Accent">
+        Weather
+    </FluentNavLink>
+
+</FluentNavMenu>

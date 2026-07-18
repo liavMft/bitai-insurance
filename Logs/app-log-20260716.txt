@@ -1,0 +1,23 @@
+[2026-07-16 19:25:23.658 +03:00 INF] [1756a5be] Fetching active insurance requests for agent dashboard
+[2026-07-16 19:25:50.714 +03:00 INF] [ecc67f34] Submitting agent bid for request 4 by ljlo from הפניקס (Premium: 2500)
+[2026-07-16 19:25:51.052 +03:00 ERR] [ecc67f34] Database error during SubmitBid
+Npgsql.PostgresException (0x80004005): 42P01: relation "BitAi.insurance_bids" does not exist
+
+POSITION: 30
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteScalar(Boolean async, CancellationToken cancellationToken)
+   at Dapper.SqlMapper.ExecuteScalarImplAsync[T](IDbConnection cnn, CommandDefinition command) in /_/Dapper/SqlMapper.Async.cs:line 1242
+   at BitAi.Insurance.Web.Controllers.AgentController.SubmitBid(InsuranceBidDto bid) in W:\BitAi\BitAiFluent\Controllers\AgentController.cs:line 105
+  Exception data:
+    Severity: ERROR
+    SqlState: 42P01
+    MessageText: relation "BitAi.insurance_bids" does not exist
+    Position: 30
+    File: parse_relation.c
+    Line: 1431
+    Routine: parserOpenTable

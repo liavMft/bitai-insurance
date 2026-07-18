@@ -1,0 +1,164 @@
+@page "/"
+@page "/agent"
+@rendermode InteractiveServer
+@inject IJSRuntime JS
+
+<PageTitle>BitAi - פורטל סוכנים</PageTitle>
+
+<div class="container my-4">
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold text-dark fs-3 m-0">לידים ובקשות ביטוח פעילות (Fluent UI)</h1>
+            <p class="text-muted m-0">צפה בבקשות של מבוטחים והגש הצעות מחיר מותאמות אישית בזמן אמת.</p>
+        </div>
+        <fluent-button id="refreshRequestsBtn" appearance="outline">רענן רשימה 🔄</fluent-button>
+    </div>
+
+    <div class="row">
+        
+        <!-- Left Side: Requests List -->
+        <div class="col-lg-7">
+            <fluent-card style="display: block; width: 100%; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; background-color: white;">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle m-0" style="font-size: 14.5px;">
+                        <thead class="table-light border-bottom">
+                            <tr>
+                                <th class="ps-4 py-3">תאריך</th>
+                                <th>רכב</th>
+                                <th>נהג</th>
+                                <th>סוג כיסוי</th>
+                                <th class="pe-4 text-center">פעולה</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requestsTableBody">
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">
+                                    <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                                    טוען בקשות ביטוח ממאגר PostgreSQL...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </fluent-card>
+        </div>
+
+        <!-- Right Side: Details & Bidding panel -->
+        <div class="col-lg-5 mt-4 mt-lg-0">
+            
+            <!-- Placeholder -->
+            <fluent-card id="noSelectionPlaceholder" style="display: block; width: 100%; border-radius: 12px; border: 1px solid #e2e8f0; background-color: white; padding: 48px; text-align: center; color: #64748b;">
+                <span class="fs-1 d-block mb-3">📄</span>
+                <h5 class="fw-bold">לא נבחר ליד</h5>
+                <p class="small m-0">בחר בקשת ביטוח מהרשימה מצד ימין כדי לראות פרטים מלאים ולהגיש הצעת מחיר.</p>
+            </fluent-card>
+
+            <!-- Details Panel -->
+            <fluent-card id="detailsPanel" class="d-none" style="display: block; width: 100%; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; background-color: white;">
+                <div class="card-header bg-dark text-white py-3 px-4 d-flex justify-content-between align-items-center">
+                    <h5 class="m-0 fw-bold text-white">📋 פרטי בקשת ביטוח</h5>
+                    <span class="badge bg-primary" id="det-coverage">-</span>
+                </div>
+                
+                <div class="p-4">
+                    
+                    <h6 class="fw-bold border-bottom pb-2 mb-3 text-primary">🚗 פרטי הרכב</h6>
+                    <div class="row g-2 mb-4" style="font-size: 14px;">
+                        <div class="col-6"><span class="text-muted">מספר רישוי:</span> <strong id="det-plate">-</strong></div>
+                        <div class="col-6"><span class="text-muted">שנת ייצור:</span> <strong id="det-year">-</strong></div>
+                        <div class="col-6"><span class="text-muted">יצרן:</span> <strong id="det-make">-</strong></div>
+                        <div class="col-6"><span class="text-muted">דגם:</span> <strong id="det-model">-</strong></div>
+                        <div class="col-12"><span class="text-muted">סוג/מרכב:</span> <strong id="det-type">-</strong></div>
+                    </div>
+
+                    <h6 class="fw-bold border-bottom pb-2 mb-3 text-primary">👨‍✈️ פרופיל נהגים והיסטוריה</h6>
+                    <div class="row g-2 mb-4" style="font-size: 14px;">
+                        <div class="col-6"><span class="text-muted">שם מלא:</span> <strong id="det-driver-name">-</strong></div>
+                        <div class="col-6"><span class="text-muted">טלפון:</span> <strong id="det-driver-phone">-</strong></div>
+                        <div class="col-6"><span class="text-muted">גיל:</span> <strong id="det-driver-age">-</strong></div>
+                        <div class="col-6"><span class="text-muted">ותק רישיון:</span> <strong id="det-driver-license">-</strong></div>
+                        <div class="col-12"><span class="text-muted">תביעות ב-3 שנים:</span> <strong id="det-driver-claims">-</strong></div>
+                        <div class="col-12" id="det-notes-wrapper"><span class="text-muted">הערות לקוח:</span> <em id="det-notes">-</em></div>
+                    </div>
+
+                    <h6 class="fw-bold border-bottom pb-2 mb-3 text-primary">➕ תוספות מבוקשות</h6>
+                    <div class="d-flex flex-wrap gap-2 mb-4" id="det-addons-container">
+                        <!-- Addons badges -->
+                    </div>
+
+                    <!-- Bidding Form -->
+                    <h5 class="fw-bold border-top pt-4 mb-3 text-dark fs-5">✍️ הגשת הצעת מחיר של הסוכנות</h5>
+                    <form id="bidSubmissionForm">
+                        <input type="hidden" id="bid-request-id">
+                        
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label d-block mb-1">חברת ביטוח (מבטח) <span class="text-danger">*</span></label>
+                                <select id="bid-company" class="form-select py-2" required>
+                                    <option value="">בחר חברה...</option>
+                                    <option value="הפניקס">הפניקס</option>
+                                    <option value="הראל">הראל</option>
+                                    <option value="מנורה מבטחים">מנורה מבטחים</option>
+                                    <option value="כלל ביטוח">כלל ביטוח</option>
+                                    <option value="מגדל">מגדל</option>
+                                    <option value="איילון">איילון</option>
+                                    <option value="ביטוח ישיר">ביטוח ישיר</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label d-block mb-1">שם הסוכן המגיש <span class="text-danger">*</span></label>
+                                <fluent-text-field id="bid-agent-name" placeholder="ישראל ישראלי" required style="width: 100%;"></fluent-text-field>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label d-block mb-1">פרמיה שנתית (₪) <span class="text-danger">*</span></label>
+                                <fluent-number-field id="bid-premium" placeholder="לדוגמה: 3600" required style="width: 100%;"></fluent-number-field>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label d-block mb-1">השתתפות עצמית (₪) <span class="text-danger">*</span></label>
+                                <fluent-number-field id="bid-deductible" placeholder="לדוגמה: 1500" required style="width: 100%;"></fluent-number-field>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label d-block mb-1">תמצית פוליסה והטבות (טקסט חופשי)</label>
+                            <fluent-text-area id="bid-summary" placeholder="כיסוי שמשות ללא השתתפות עצמית, רכב חלופי תוך 24 שעות..." style="width: 100%;"></fluent-text-area>
+                        </div>
+
+                        <fluent-button id="submitBidBtn" appearance="accent" type="submit" style="width: 100%; height: 42px; font-weight: bold;">
+                            <span id="bidSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+                            שלח הצעה למבוטח ✓
+                        </fluent-button>
+                    </form>
+
+                </div>
+            </fluent-card>
+        </div>
+
+    </div>
+</div>
+
+<!-- Success Toast Alert -->
+<div class="position-fixed bottom-0 start-0 p-3" style="z-index: 11">
+    <div id="successToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                ✓ הצעת המחיר נשלחה בהצלחה ונשמרה במסד הנתונים!
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.InvokeVoidAsync("initAgent");
+        }
+    }
+}

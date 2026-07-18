@@ -1,0 +1,314 @@
+@page "/insured"
+@rendermode InteractiveServer
+@inject IJSRuntime JS
+
+
+<PageTitle>BitAi - ביטוח רכב Fluent UI</PageTitle>
+
+<!-- Header Navigation -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white py-3 shadow-sm mb-4">
+    <div class="container">
+        <a class="navbar-brand fs-4 fw-bold" href="#">
+            <div class="brand-icon" style="background: linear-gradient(135deg, #0078d4, #50e6ff);">B</div>
+            <span>BitAi Fluent Insurance</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav align-items-center gap-3">
+                <li class="nav-item">
+                    <a class="nav-link active fw-bold text-dark" aria-current="page" href="/">מבוטח</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-muted" href="/agent">פורטל סוכנים</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    
+    <!-- Hero Header -->
+    <div class="text-center mb-5">
+        <h1 class="hero-title mb-2" style="font-weight: 800; color: #0078d4; font-size: 34px;">השוואת ביטוח רכב בטכנולוגיית Fluent UI</h1>
+        <p class="text-muted fs-5 max-w-600 mx-auto">מערכת חכמה ומהירה להפקת הצעות מחיר מבוססת Blazor ועיצוב Microsoft Fluent.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            
+            <!-- Wizard Card -->
+            <fluent-card id="insuranceFormCard" style="display: block; width: 100%; border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); border: 1px solid #e2e8f0; overflow: hidden; background-color: white;">
+                
+                <!-- Stepper header -->
+                <div class="card-header card-header-indigo" style="background-color: #fafbfc; border-bottom: 1px solid #e2e8f0; padding: 28px 24px;">
+                    <div class="step-indicator-wrapper">
+                        <div class="step-indicator-line"></div>
+                        <div class="step-indicator-line-fill" id="step-progress-line"></div>
+                        
+                        <div class="step-node active" id="step-node-1" data-step="1">
+                            <div class="step-node-circle">1</div>
+                            <div class="step-node-label">פרטי רכב</div>
+                        </div>
+                        <div class="step-node" id="step-node-2" data-step="2">
+                            <div class="step-node-circle">2</div>
+                            <div class="step-node-label">פרטי נהגים</div>
+                        </div>
+                        <div class="step-node" id="step-node-3" data-step="3">
+                            <div class="step-node-circle">3</div>
+                            <div class="step-node-label">כיסוי וקשר</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 p-md-5">
+                    <form id="insuranceForm" novalidate>
+                        
+                        <!-- TAB 1: VEHICLE DETAILS -->
+                        <div class="step-tab active" id="step-tab-1">
+                            <h3 class="fw-bold mb-4 fs-4 text-dark border-bottom pb-2">שלב 1: פרטי הרכב המבוטח</h3>
+                            
+                            <div class="mb-4">
+                                <label for="carPlateNumber" class="form-label d-block mb-2">הזן מספר רישוי (לוחית צהובה)</label>
+                                <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+                                    <div class="il-plate-container">
+                                        <div class="il-plate-flag">
+                                            <span class="fw-bold">IL</span>
+                                            <span>ישראל</span>
+                                        </div>
+                                        <input type="text" id="carPlateNumber" class="il-plate-input" placeholder="1234567" maxlength="8" required>
+                                    </div>
+                                    <fluent-button id="fetchVehicleBtn" appearance="accent" style="height: 48px; font-weight: 600;">
+                                        <span id="fetchSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+                                        <span id="fetchBtnText">משוך פרטים ממאגר הרישוי 🔍</span>
+                                    </fluent-button>
+                                </div>
+                                <div class="alert alert-success d-none mt-2" id="plate-lookup-alert" role="alert"></div>
+                            </div>
+
+                            <!-- Real-time specs summary -->
+                            <div id="vehicleSpecsSummary" class="specs-summary-card mb-4 d-none" style="background-color: #0078d4; color: white;">
+                                <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3" style="border-bottom-color: rgba(255,255,255,0.2) !important;">
+                                    <h5 class="fw-bold m-0 text-white">📋 נתוני רכב שאוחזרו</h5>
+                                    <span class="specs-badge-cyan" style="background-color: rgba(255,255,255,0.2); color: white;">✓ פרטים מאומתים</span>
+                                </div>
+                                <div class="row align-items-center g-3">
+                                    <div class="col-md-9">
+                                        <div class="row g-3">
+                                            <div class="col-6 col-md-3">
+                                                <div class="specs-title" style="color: rgba(255,255,255,0.7);">יצרן</div>
+                                                <div class="specs-value" id="summary-make" style="font-weight: 700; color: white;">-</div>
+                                            </div>
+                                            <div class="col-6 col-md-3">
+                                                <div class="specs-title" style="color: rgba(255,255,255,0.7);">דגם</div>
+                                                <div class="specs-value" id="summary-model" style="font-weight: 700; color: white;">-</div>
+                                            </div>
+                                            <div class="col-6 col-md-3">
+                                                <div class="specs-title" style="color: rgba(255,255,255,0.7);">שנת ייצור</div>
+                                                <div class="specs-value" id="summary-year" style="font-weight: 700; color: white;">-</div>
+                                            </div>
+                                            <div class="col-6 col-md-3">
+                                                <div class="specs-title" style="color: rgba(255,255,255,0.7);">מרכב / סוג</div>
+                                                <div class="specs-value" id="summary-type" style="font-weight: 700; color: white;">-</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 text-center mt-3 mt-md-0" id="summaryLogoCol" style="border-right: 1px solid rgba(255, 255, 255, 0.15);">
+                                        <div id="manufacturerLogoContainer" class="p-2 bg-white rounded-3 d-inline-block shadow-sm" style="width: 80px; height: 80px; display: flex !important; align-items: center; justify-content: center; margin: 0 auto;">
+                                            <img id="manufacturerLogo" src="" alt="לוגו יצרן" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Collapsible manual entry -->
+                            <fluent-accordion class="mb-4">
+                                <fluent-accordion-item>
+                                    <span slot="heading" style="font-weight: 600; font-size: 14.5px;">פרטי רכב נוספים (הזנה ידנית במקרה שגיאה)</span>
+                                    <div class="row g-3 py-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label d-block mb-1">יצרן הרכב</label>
+                                            <fluent-text-field id="carManufacturer" placeholder="טויוטה, מזדה..." style="width: 100%;"></fluent-text-field>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label d-block mb-1">דגם ותת-דגם</label>
+                                            <fluent-text-field id="carModel" placeholder="קורולה, 3..." style="width: 100%;"></fluent-text-field>
+                                        </div>
+                                        <div class="col-md-6 mt-3">
+                                            <label class="form-label d-block mb-1">שנת ייצור</label>
+                                            <fluent-number-field id="carYear" placeholder="2022" style="width: 100%;"></fluent-number-field>
+                                        </div>
+                                        <div class="col-md-6 mt-3">
+                                            <label class="form-label d-block mb-1">סוג רכב</label>
+                                            <fluent-text-field id="carType" placeholder="נוסעים, מסחרי..." style="width: 100%;"></fluent-text-field>
+                                        </div>
+                                    </div>
+                                </fluent-accordion-item>
+                            </fluent-accordion>
+                        </div>
+
+                        <!-- TAB 2: DRIVER DETAILS -->
+                        <div class="step-tab" id="step-tab-2">
+                            <h3 class="fw-bold mb-4 fs-4 text-dark border-bottom pb-2">שלב 2: פרופיל נהגים והיסטוריה</h3>
+
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label d-block mb-1">שם מלא של הנהג <span class="text-danger">*</span></label>
+                                    <fluent-text-field id="driverFullName" placeholder="ישראל ישראלי" required style="width: 100%;"></fluent-text-field>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label d-block mb-1">טלפון נייד ליצירת קשר <span class="text-danger">*</span></label>
+                                    <fluent-text-field id="driverPhone" placeholder="לדוגמה: 050-1234567" required style="width: 100%;"></fluent-text-field>
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-4">
+                                    <label class="form-label d-block mb-1">גיל הנהג העיקרי <span class="text-danger">*</span></label>
+                                    <fluent-number-field id="driverAge" value="35" required style="width: 100%;"></fluent-number-field>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label d-block mb-1">ותק רישיון נהיגה (שנים) <span class="text-danger">*</span></label>
+                                    <fluent-number-field id="licenseYears" value="10" required style="width: 100%;"></fluent-number-field>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label d-block mb-1">כמות תביעות (3 שנים אחרונות)</label>
+                                    <fluent-number-field id="claimsLast3Years" value="0" min="0" style="width: 100%;"></fluent-number-field>
+                                </div>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    <label class="form-label d-block mb-1">כתובת אימייל</label>
+                                    <fluent-text-field id="driverEmail" placeholder="name@example.com" type="email" style="width: 100%;"></fluent-text-field>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: COVERAGE & CONTACT -->
+                        <div class="step-tab" id="step-tab-3">
+                            <h3 class="fw-bold mb-4 fs-4 text-dark border-bottom pb-2">שלב 3: סוג כיסוי ופרטי התקשרות</h3>
+
+                            <label class="form-label d-block mb-3">בחר את סוג הכיסוי המבוקש <span class="text-danger">*</span></label>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-4">
+                                    <div class="selectable-box coverage-box selected" data-value="מקיף">
+                                        <div class="selectable-box-icon">🚘</div>
+                                        <div class="selectable-box-title">מקיף</div>
+                                        <span class="text-muted d-block" style="font-size: 11px; margin-top:4px;">כולל נזקי רכוש וגניבה</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="selectable-box coverage-box" data-value="צד ג">
+                                        <div class="selectable-box-icon">🛡️</div>
+                                        <div class="selectable-box-title">צד ג'</div>
+                                        <span class="text-muted d-block" style="font-size: 11px; margin-top:4px;">נזקים לרכוש אחרים בלבד</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="selectable-box coverage-box" data-value="חובה">
+                                        <div class="selectable-box-icon">🏥</div>
+                                        <div class="selectable-box-title">חובה</div>
+                                        <span class="text-muted d-block" style="font-size: 11px; margin-top:4px;">נזקי גוף בלבד על פי חוק</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="coverageType" value="מקיף">
+
+                            <label class="form-label d-block mb-3">הרחבות וכיסויי שירות נלווים</label>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-4">
+                                    <fluent-checkbox id="roadsideAssistance" checked>שירותי גרירה וחילוץ</fluent-checkbox>
+                                </div>
+                                <div class="col-md-4">
+                                    <fluent-checkbox id="glassCoverage" checked>כיסוי שמשות מקוריות</fluent-checkbox>
+                                </div>
+                                <div class="col-md-4">
+                                    <fluent-checkbox id="replacementCar" checked>רכב חלופי VIP</fluent-checkbox>
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-12">
+                                    <label class="form-label d-block mb-1">השתתפות עצמית מועדפת (₪)</label>
+                                    <fluent-number-field id="preferredDeductible" value="2000" style="width: 100%;"></fluent-number-field>
+                                </div>
+                            </div>
+
+                            <div class="mb-2">
+                                <label class="form-label d-block mb-1">הערות ובקשות מיוחדות</label>
+                                <fluent-text-area id="notes" rows="2" placeholder="כל פרט נוסף שברצונך למסור..." style="width: 100%;"></fluent-text-area>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- Footer actions -->
+                <div class="card-footer bg-light p-4 d-flex justify-content-between border-top">
+                    <fluent-button id="btn-step-prev" style="min-width: 100px;">חזור אחורה</fluent-button>
+                    <div class="ms-auto d-flex gap-2">
+                        <fluent-button id="btn-step-next" appearance="accent" style="min-width: 120px;">המשך לשלב הבא</fluent-button>
+                        <fluent-button id="submitBtn" appearance="accent" class="d-none" style="min-width: 120px;">
+                            <span id="submitSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+                            שלח בקשה ✓
+                        </fluent-button>
+                    </div>
+                </div>
+            </fluent-card>
+
+            <!-- Live Bids Dashboard Card (Hidden by default) -->
+            <fluent-card class="d-none" id="bidsDashboardCard" style="display: block; width: 100%; border-radius: 16px; border: 1px solid #e2e8f0; overflow: hidden; background-color: white;">
+                <div class="card-header bg-dark text-white py-4 px-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="fw-bold m-0 fs-5 text-white">📈 הצעות מחיר מסוכנים בזמן אמת (Fluent UI)</h4>
+                        <span class="badge bg-success py-2 px-3 fs-13" id="liveStatusBadge">
+                            <span class="spinner-grow spinner-grow-sm me-1 text-light" style="width: 10px; height: 10px;" role="status"></span>
+                            מאזין להצעות...
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="p-4 p-md-5">
+                    <div class="alert alert-info py-3 mb-4" role="alert">
+                        <strong>מספר פנייה בשרת: <span id="dash-request-id" class="text-indigo">0</span></strong> | בקשת הביטוח שלך מופצת כעת במאגר הסוכנים של BitAi. הצעות מחיר יופיעו להלן באופן אוטומטי.
+                    </div>
+
+                    <!-- Live Bids List Container -->
+                    <div class="d-flex flex-column gap-3" id="bidsListContainer">
+                        <div class="text-center py-5 text-muted border border-dashed rounded-3">
+                            <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status"></div>
+                            <h5 class="fw-bold">ממתין להצעות ראשונות מסוכנים...</h5>
+                            <p class="small m-0">סוכני הביטוח במאגר בוחנים כעת את מפרט הרכב וההיסטוריה שלך.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-footer bg-light p-4 text-center border-top">
+                    <fluent-button appearance="accent" onclick="location.reload();" style="min-width: 150px;">הגש בקשה חדשה 🔄</fluent-button>
+                </div>
+            </fluent-card>
+
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-white py-4 text-center border-top mt-5">
+    <div class="container">
+        <span class="text-muted">© 2026 BitAi Fluent Insurance. כל הזכויות שמורות.</span>
+    </div>
+</footer>
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            // Initialize jQuery wizard code on the rendered Fluent UI components
+            await JS.InvokeVoidAsync("initWizard");
+        }
+    }
+}

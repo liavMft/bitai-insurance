@@ -1,0 +1,93 @@
+{
+  "Files": [
+    {
+      "Id": "W:\\BitAi\\BitAiFluent\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\BitAiFluent.bundle.scp.css",
+      "PackagePath": "staticwebassets\\BitAiFluent.bundle.scp.css"
+    },
+    {
+      "Id": "W:\\BitAi\\BitAiFluent\\wwwroot\\app.css",
+      "PackagePath": "staticwebassets\\app.css"
+    },
+    {
+      "Id": "W:\\BitAi\\BitAiFluent\\wwwroot\\assets\\css\\bootstrap.rtl.min.css",
+      "PackagePath": "staticwebassets\\assets\\css\\bootstrap.rtl.min.css"
+    },
+    {
+      "Id": "W:\\BitAi\\BitAiFluent\\wwwroot\\assets\\css\\style.css",
+      "PackagePath": "staticwebassets\\assets\\css\\style.css"
+    },
+    {
+      "Id": "W:\\BitAi\\BitAiFluent\\wwwroot\\assets\\images\\logos\\alfa-romeo.svg",
+      "PackagePath": "staticwebassets\\assets\\images\\logos\\alfa-romeo.svg"
+    },
+    {
+      "Id": "W:\\BitAi\\BitAiFluent\\wwwroot\\assets\\images\\logos\\hyundai.svg",
+      "PackagePath": "staticwebassets\\assets\\images\\logos\\hyundai.svg"
+    },
+    {
+      "Id": "W:\\BitAi\\BitAiFluent\\wwwroot\\assets\\images\\logos\\kia.svg",
+      "PackagePath": "staticwebassets\\assets\\images\\logos\\kia.svg"
+    },
+    {
+      "Id": "W:\\BitAi\\BitAiFluent\\wwwroot\\assets\\images\\logos\\mazda.svg",
+      "PackagePath": "staticwebassets\\assets\\images\\logos\\mazda.svg"
+    },
+    {
+      "Id": "W:\\BitAi\\BitAiFluent\\wwwroot\\assets\\images\\logos\\skoda.svg",
+      "PackagePath": "staticwebassets\\assets\\images\\logos\\skoda.svg"
+    },
+    {
+      "Id": "W:\\BitAi\\BitAiFluent\\wwwroot\\assets\\images\\logos\\tesla.svg",
+      "PackagePath": "staticwebassets\\assets\\images\\logos\\tesla.svg"
+    },
+    {
+      "Id": "W:\\BitAi\\BitAiFluent\\wwwroot\\assets\\images\\logos\\toyota.svg",
+      "PackagePath": "staticwebassets\\assets\\images\\logos\\toyota.svg"
+    },
+    {
+      "Id": "W:\\BitAi\\BitAiFluent\\wwwroot\\assets\\js\\agent.js",
+      "PackagePath": "staticwebassets\\assets\\js\\agent.js"
+    },
+    {
+      "Id": "W:\\BitAi\\BitAiFluent\\wwwroot\\assets\\js\\app.js",
+      "PackagePath": "staticwebassets\\assets\\js\\app.js"
+    },
+    {
+      "Id": "W:\\BitAi\\BitAiFluent\\wwwroot\\assets\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\assets\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "W:\\BitAi\\BitAiFluent\\wwwroot\\assets\\js\\jquery.min.js",
+      "PackagePath": "staticwebassets\\assets\\js\\jquery.min.js"
+    },
+    {
+      "Id": "W:\\BitAi\\BitAiFluent\\wwwroot\\bootstrap\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\bootstrap\\bootstrap.min.css"
+    },
+    {
+      "Id": "W:\\BitAi\\BitAiFluent\\wwwroot\\bootstrap\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\bootstrap\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "W:\\BitAi\\BitAiFluent\\wwwroot\\favicon.png",
+      "PackagePath": "staticwebassets\\favicon.png"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.BitAiFluent.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.BitAiFluent.props",
+      "PackagePath": "build\\BitAiFluent.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.BitAiFluent.props",
+      "PackagePath": "buildMultiTargeting\\BitAiFluent.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.BitAiFluent.props",
+      "PackagePath": "buildTransitive\\BitAiFluent.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

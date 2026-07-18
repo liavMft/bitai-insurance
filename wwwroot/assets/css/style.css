@@ -1,0 +1,409 @@
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #0f172a;        /* Deep Slate Navy (Professional, Modern) */
+    --primary-light: #3b82f6;  /* Clean Royal Blue */
+    --accent: #10b981;         /* Emerald Green (Success, Secure) */
+    --bg-main: #f8fafc;        /* Slate 50 (Calm, Professional) */
+    --bg-card: #ffffff;
+    --border-color: #e2e8f0;   /* Slate 200 */
+    --text-main: #1e293b;      /* Slate 800 */
+    --text-muted: #64748b;     /* Slate 500 */
+    
+    --card-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.04), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    --btn-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.1), 0 2px 4px -2px rgba(59, 130, 246, 0.1);
+}
+
+body {
+    font-family: 'Assistant', 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    direction: rtl;
+    text-align: right;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Header & Brand */
+.navbar {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    color: var(--primary) !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white !important;
+    font-weight: 800;
+    font-size: 20px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+/* Hero Section */
+.hero-title {
+    font-weight: 800;
+    color: var(--primary);
+    font-size: 32px;
+}
+
+/* Stepper Node Progress Indicator */
+.step-indicator-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    padding: 0 16px;
+}
+
+.step-indicator-line {
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    right: 24px;
+    height: 3px;
+    background-color: #f1f5f9; /* Slate 100 */
+    z-index: 1;
+}
+
+.step-indicator-line-fill {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    height: 3px;
+    width: 0%;
+    background-color: var(--primary-light);
+    z-index: 2;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.step-node {
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.step-node-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--bg-card);
+    border: 2px solid var(--border-color);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.step-node.active .step-node-circle {
+    border-color: var(--primary-light);
+    background-color: var(--primary-light);
+    color: white;
+    box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.15);
+}
+
+.step-node.completed .step-node-circle {
+    border-color: var(--accent);
+    background-color: var(--accent);
+    color: white;
+}
+
+.step-node-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    transition: color 0.3s ease;
+}
+
+.step-node.active .step-node-label {
+    color: var(--primary);
+}
+
+.step-node.completed .step-node-label {
+    color: var(--accent);
+}
+
+/* Card layout wrapper */
+.custom-card {
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    background-color: var(--bg-card);
+    overflow: hidden;
+}
+
+.card-header-indigo {
+    background-color: #fafbfc;
+    border-bottom: 1px solid var(--border-color);
+    padding: 28px 24px;
+}
+
+/* Collapsible Manual Section Trigger */
+.manual-toggle-btn {
+    background-color: #f1f5f9;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 8px;
+    padding: 10px 16px;
+    transition: all 0.2s ease;
+    width: 100%;
+    text-align: right;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.manual-toggle-btn:hover {
+    background-color: #e2e8f0;
+}
+
+/* Selectable Boxes */
+.selectable-box {
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    background-color: var(--bg-card);
+}
+
+.selectable-box:hover {
+    border-color: var(--primary-light);
+    background-color: #f8fafc;
+}
+
+.selectable-box.selected {
+    border-color: var(--primary-light);
+    background-color: rgba(59, 130, 246, 0.04);
+    box-shadow: 0 0 0 1px var(--primary-light);
+}
+
+.selectable-box-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.selectable-box-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--primary);
+}
+
+/* Israeli License Plate UI */
+.il-plate-container {
+    background-color: #fef08a; /* Soft warm yellow */
+    border: 3px solid #1e293b;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    height: 52px;
+    max-width: 260px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.il-plate-flag {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-left: 2px solid #1e293b;
+    padding-left: 10px;
+    height: 70%;
+    color: #1d4ed8;
+    font-weight: 800;
+    font-size: 9px;
+    line-height: 1;
+    user-select: none;
+}
+
+.il-plate-flag span {
+    font-size: 7px;
+    color: #1e293b;
+}
+
+.il-plate-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-align: center;
+    color: #1e293b;
+    width: 100%;
+}
+
+.il-plate-input::placeholder {
+    color: rgba(30, 41, 59, 0.35);
+}
+
+/* Read-only vehicle specs summary card */
+.specs-summary-card {
+    background-color: #0f172a; /* Sophisticated Dark Slate */
+    border-radius: 12px;
+    padding: 24px;
+    color: white;
+    animation: fadeIn 0.4s ease;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.15);
+}
+
+.specs-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #94a3b8;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.specs-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.specs-badge-cyan {
+    background-color: rgba(0, 212, 178, 0.15);
+    color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: inline-block;
+}
+
+/* Corporate Buttons */
+.btn-indigo {
+    background-color: var(--primary);
+    color: white;
+    font-weight: 700;
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.1);
+}
+
+.btn-indigo:hover {
+    background-color: #1e293b;
+    color: white;
+    transform: translateY(-1px);
+}
+
+.btn-primary-custom {
+    background-color: var(--primary-light);
+    color: white;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    box-shadow: var(--btn-shadow);
+    transition: all 0.2s ease;
+}
+
+.btn-primary-custom:hover {
+    background-color: #2563eb;
+    transform: translateY(-1px);
+}
+
+/* Form Styling */
+.form-label {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--primary);
+    margin-bottom: 6px;
+}
+
+.form-control, .form-select {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 15px;
+    background-color: #ffffff;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    outline: none;
+}
+
+/* Checkbox alignment adjustments */
+.form-check-input {
+    width: 1.15em;
+    height: 1.15em;
+    margin-top: 0.25em;
+}
+
+.form-check-label {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    padding-right: 6px;
+}
+
+/* Step Tab visibility rendering */
+.step-tab {
+    display: none;
+}
+
+.step-tab.active {
+    display: block;
+    animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Success Checkmark Circle */
+.success-checkmark-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 20px auto;
+}
+
+/* App Footer styles */
+footer {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+}
