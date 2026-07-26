@@ -1,28 +1,28 @@
 @page "/agent"
-@rendermode InteractiveServer
 @using BitAi.Insurance.Web.Models
 @using BitAi.Insurance.Web.Services
 @using System.Net.Http.Json
+@inject IStringLocalizer<SharedResource> L
 @inject HttpClient Http
 @inject NavigationManager Nav
 @inject AgentStateService AgentState
 @implements IDisposable
 
-<PageTitle>BitAi - פורטל סוכנים</PageTitle>
+<PageTitle>@L["AgentPageTitle"]</PageTitle>
 
 <div class="container my-4">
     
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h1 class="fw-bold text-dark fs-3 m-0">לידים ובקשות ביטוח פעילות (Fluent UI)</h1>
-            <p class="text-muted m-0">צפה בבקשות של מבוטחים והגש הצעות מחיר מותאמות אישית בזמן אמת.</p>
+            <h1 class="fw-bold text-dark fs-3 m-0">@L["AgentPageHeaderTitle"]</h1>
+            <p class="text-muted m-0">@L["AgentPageHeaderSubtitle"]</p>
         </div>
         <button class="btn btn-outline-secondary px-3 fw-bold" @onclick="LoadRequestsAsync" disabled="@isLoading">
             @if (isLoading)
             {
                 <span class="spinner-border spinner-border-sm me-1" role="status"></span>
             }
-            רענן רשימה 🔄
+            @L["AgentRefreshList"]
         </button>
     </div>
 
@@ -51,11 +51,11 @@
                     <table class="table table-hover align-middle m-0" style="font-size: 14.5px;">
                         <thead class="table-light border-bottom">
                             <tr>
-                                <th class="ps-4 py-3">תאריך</th>
-                                <th>רכב</th>
-                                <th>נהג</th>
-                                <th>סוג כיסוי</th>
-                                <th class="pe-4 text-center">פעולה</th>
+                                <th class="ps-4 py-3">@L["AgentDate"]</th>
+                                <th>@L["AgentVehicle"]</th>
+                                <th>@L["AgentDriver"]</th>
+                                <th>@L["AgentCoverageType"]</th>
+                                <th class="pe-4 text-center">@L["AgentAction"]</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -64,7 +64,7 @@
                                 <tr>
                                     <td colspan="5" class="text-center py-5 text-muted">
                                         <span class="spinner-border spinner-border-sm me-2" role="status"></span>
-                                        טוען בקשות ביטוח ממאגר PostgreSQL...
+                                        @L["AgentLoadingRequests"]
                                     </td>
                                 </tr>
                             }
@@ -72,7 +72,7 @@
                             {
                                 <tr>
                                     <td colspan="5" class="text-center py-5 text-muted">
-                                        אין בקשות ביטוח פעילות במערכת כרגע.
+                                        @L["AgentNoRequests"]
                                     </td>
                                 </tr>
                             }
@@ -95,7 +95,7 @@
                                                     class="btn btn-sm @(isSelected ? "btn-primary fw-bold" : "btn-outline-primary") px-3" 
                                                     @onclick="() => SelectRequest(currentReq)" 
                                                     @onclick:stopPropagation="true">
-                                                @(isSelected ? "נבחר ✓" : "הצג פנייה")
+                                                @(isSelected ? L["AgentSelected"] : L["AgentShowRequest"])
                                             </button>
                                         </td>
                                     </tr>
@@ -115,8 +115,8 @@
                 <!-- Placeholder -->
                 <fluent-card style="display: block; width: 100%; border-radius: 12px; border: 1px solid #e2e8f0; background-color: white; padding: 48px; text-align: center; color: #64748b;">
                     <span class="fs-1 d-block mb-3">📄</span>
-                    <h5 class="fw-bold">לא נבחר ליד</h5>
-                    <p class="small m-0">בחר בקשת ביטוח מהרשימה מצד ימין כדי לראות פרטים מלאים ולהגיש הצעת מחיר.</p>
+                    <h5 class="fw-bold">@L["AgentNoSelectionTitle"]</h5>
+                    <p class="small m-0">@L["AgentNoSelectionText"]</p>
                 </fluent-card>
             }
             else
@@ -124,72 +124,72 @@
                 <!-- Details Panel -->
                 <fluent-card style="display: block; width: 100%; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; background-color: white;">
                     <div class="card-header bg-dark text-white py-3 px-4 d-flex justify-content-between align-items-center">
-                        <h5 class="m-0 fw-bold text-white">📋 פרטי בקשת ביטוח</h5>
+                        <h5 class="m-0 fw-bold text-white">@L["AgentDetailsTitle"]</h5>
                         <span class="badge bg-primary">@selectedRequest.CoverageType</span>
                     </div>
                     
                     <div class="p-4">
                         
-                        <h6 class="fw-bold border-bottom pb-2 mb-3 text-primary">🚗 פרטי הרכב</h6>
+                        <h6 class="fw-bold border-bottom pb-2 mb-3 text-primary">@L["AgentCarDetailsTitle"]</h6>
                         <div class="row g-2 mb-4" style="font-size: 14px;">
-                            <div class="col-6"><span class="text-muted">מספר רישוי:</span> <strong>@selectedRequest.CarPlateNumber</strong></div>
-                            <div class="col-6"><span class="text-muted">שנת ייצור:</span> <strong>@(selectedRequest.CarYear?.ToString() ?? "לא ידוע")</strong></div>
-                            <div class="col-6"><span class="text-muted">יצרן:</span> <strong>@selectedRequest.CarManufacturer</strong></div>
-                            <div class="col-6"><span class="text-muted">דגם:</span> <strong>@(selectedRequest.CarModel ?? "לא ידוע")</strong></div>
-                            <div class="col-12"><span class="text-muted">סוג/מרכב:</span> <strong>@(selectedRequest.CarType ?? "נוסעים")</strong></div>
+                            <div class="col-6"><span class="text-muted">@L["AgentPlateNumber"]</span> <strong>@selectedRequest.CarPlateNumber</strong></div>
+                            <div class="col-6"><span class="text-muted">@L["AgentYear"]</span> <strong>@(selectedRequest.CarYear?.ToString() ?? L["AgentUnknown"])</strong></div>
+                            <div class="col-6"><span class="text-muted">@L["AgentManufacturer"]</span> <strong>@selectedRequest.CarManufacturer</strong></div>
+                            <div class="col-6"><span class="text-muted">@L["AgentModel"]</span> <strong>@(selectedRequest.CarModel ?? L["AgentUnknown"])</strong></div>
+                            <div class="col-12"><span class="text-muted">@L["AgentVehicleType"]</span> <strong>@(selectedRequest.CarType ?? L["AgentPassengerType"])</strong></div>
                         </div>
 
-                        <h6 class="fw-bold border-bottom pb-2 mb-3 text-primary">👨‍✈️ פרופיל נהגים והיסטוריה (3 שנים אחרונות)</h6>
+                        <h6 class="fw-bold border-bottom pb-2 mb-3 text-primary">@L["AgentHistoryTitle"]</h6>
                         <div class="row g-2 mb-4" style="font-size: 14px;">
-                            <div class="col-6"><span class="text-muted">שם מלא:</span> <strong>@selectedRequest.DriverFullName</strong></div>
-                            <div class="col-6"><span class="text-muted">טלפון:</span> <strong>@selectedRequest.DriverPhone</strong></div>
-                            <div class="col-6"><span class="text-muted">גיל:</span> <strong>@(selectedRequest.DriverAge?.ToString() ?? "לא ידוע")</strong></div>
-                            <div class="col-6"><span class="text-muted">ותק רישיון:</span> <strong>@(selectedRequest.LicenseYears?.ToString() ?? "לא ידוע")</strong></div>
+                            <div class="col-6"><span class="text-muted">@L["AgentFullName"]</span> <strong>@selectedRequest.DriverFullName</strong></div>
+                            <div class="col-6"><span class="text-muted">@L["AgentPhone"]</span> <strong>@selectedRequest.DriverPhone</strong></div>
+                            <div class="col-6"><span class="text-muted">@L["AgentAge"]</span> <strong>@(selectedRequest.DriverAge?.ToString() ?? L["AgentUnknown"])</strong></div>
+                            <div class="col-6"><span class="text-muted">@L["AgentLicenseYears"]</span> <strong>@(selectedRequest.LicenseYears?.ToString() ?? L["AgentUnknown"])</strong></div>
                             <div class="col-6">
-                                <span class="text-muted">רצף ביטוחי:</span> 
-                                <strong>@(selectedRequest.ContinuousInsuranceLast3Years == true ? "כן (רצוף)" : (selectedRequest.ContinuousInsuranceLast3Years == false ? "לא" : "לא צוין"))</strong>
+                                <span class="text-muted">@L["AgentContinuousInsurance"]</span> 
+                                <strong>@(selectedRequest.ContinuousInsuranceLast3Years == true ? L["AgentYesContinuous"] : (selectedRequest.ContinuousInsuranceLast3Years == false ? L["AgentNo"] : L["AgentUnknown"]))</strong>
                             </div>
                             <div class="col-6">
-                                <span class="text-muted">תביעות:</span> 
-                                <strong>@(selectedRequest.HasClaimsLast3Years == true ? "כן" : "ללא תביעות")</strong>
+                                <span class="text-muted">@L["AgentClaims"]</span> 
+                                <strong>@(selectedRequest.HasClaimsLast3Years == true ? L["AgentYes"] : L["AgentNoClaimsText"])</strong>
                             </div>
-                            <div class="col-6"><span class="text-muted">שלילות רישיון:</span> <strong>@(selectedRequest.LicenseRevocationsLast3Years ?? "0")</strong></div>
-                            <div class="col-6"><span class="text-muted">תאונות גוף:</span> <strong>@(selectedRequest.BodilyInjuryAccidentsLast3Years ?? "0")</strong></div>
+                            <div class="col-6"><span class="text-muted">@L["AgentRevocations"]</span> <strong>@(selectedRequest.LicenseRevocationsLast3Years ?? "0")</strong></div>
+                            <div class="col-6"><span class="text-muted">@L["AgentInjuryAccidents"]</span> <strong>@(selectedRequest.BodilyInjuryAccidentsLast3Years ?? "0")</strong></div>
                             @if (!string.IsNullOrWhiteSpace(selectedRequest.Notes))
                             {
-                                <div class="col-12"><span class="text-muted">הערות לקוח:</span> <em>@selectedRequest.Notes</em></div>
+                                <div class="col-12"><span class="text-muted">@L["AgentCustomerNotes"]</span> <em>@selectedRequest.Notes</em></div>
                             }
                         </div>
 
-                        <h6 class="fw-bold border-bottom pb-2 mb-3 text-primary">➕ תוספות מבוקשות</h6>
+                        <h6 class="fw-bold border-bottom pb-2 mb-3 text-primary">@L["AgentAddonsTitle"]</h6>
                         <div class="d-flex flex-wrap gap-2 mb-4">
                             @if (selectedRequest.GlassCoverage)
                             {
-                                <span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1.5 rounded-pill">🔮 שמשות</span>
+                                <span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1.5 rounded-pill">@L["AgentGlass"]</span>
                             }
                             @if (selectedRequest.RoadsideAssistance)
                             {
-                                <span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1.5 rounded-pill">🛠️ גרירה</span>
+                                <span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1.5 rounded-pill">@L["AgentRoadside"]</span>
                             }
                             @if (selectedRequest.ReplacementCar)
                             {
-                                <span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1.5 rounded-pill">🚗 רכב חלופי</span>
+                                <span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1.5 rounded-pill">@L["AgentReplacementCar"]</span>
                             }
                             @if (!selectedRequest.GlassCoverage && !selectedRequest.RoadsideAssistance && !selectedRequest.ReplacementCar)
                             {
-                                <span class="text-muted small">ללא הרחבות נוספות</span>
+                                <span class="text-muted small">@L["AgentNoAddons"]</span>
                             }
                         </div>
 
                         <!-- Bidding Form -->
-                        <h5 class="fw-bold border-top pt-4 mb-3 text-dark fs-5">✍️ הגשת הצעת מחיר של הסוכנות</h5>
+                        <h5 class="fw-bold border-top pt-4 mb-3 text-dark fs-5">@L["AgentBidTitle"]</h5>
                         <form @onsubmit="HandleSubmitBidAsync">
                             
                             <div class="row g-3 mb-3">
                                 <div class="col-md-6">
-                                    <label class="form-label d-block mb-1 small fw-bold">חברת ביטוח (מבטח) <span class="text-danger">*</span></label>
+                                    <label class="form-label d-block mb-1 small fw-bold">@L["AgentInsurerLabel"] <span class="text-danger">*</span></label>
                                     <select class="form-select py-2" @bind="bidCompany" required>
-                                        <option value="">בחר חברה...</option>
+                                        <option value="">@L["AgentChooseCompany"]</option>
                                         <option value="הפניקס">הפניקס</option>
                                         <option value="הראל">הראל</option>
                                         <option value="מנורה מבטחים">מנורה מבטחים</option>
@@ -200,28 +200,28 @@
                                     </select>
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label d-block mb-1 small fw-bold">שם הסוכן המגיש <span class="text-danger">*</span></label>
-                                    <input type="text" class="form-control" @bind="bidAgentName" placeholder="ישראל ישראלי" required />
+                                    <label class="form-label d-block mb-1 small fw-bold">@L["AgentSubmittingAgentLabel"] <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" @bind="bidAgentName" placeholder="@L["AgentBidInputPlaceholder"]" required />
                                 </div>
                             </div>
 
                             <div class="row g-3 mb-3">
                                 <div class="col-md-4">
-                                    <label class="form-label d-block mb-1 small fw-bold">מחיר מקיף / צד ג' (₪)</label>
+                                    <label class="form-label d-block mb-1 small fw-bold">@L["AgentComprehensivePriceLabel"]</label>
                                     <input type="number" class="form-control" @bind="bidComprehensive" placeholder="2400" />
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label d-block mb-1 small fw-bold">מחיר ביטוח חובה (₪)</label>
+                                    <label class="form-label d-block mb-1 small fw-bold">@L["AgentMandatoryPriceLabel"]</label>
                                     <input type="number" class="form-control" @bind="bidMandatory" placeholder="1200" />
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label d-block mb-1 small fw-bold">השתתפות עצמית (₪) <span class="text-danger">*</span></label>
+                                    <label class="form-label d-block mb-1 small fw-bold">@L["AgentDeductibleLabel"] <span class="text-danger">*</span></label>
                                     <input type="number" class="form-control" @bind="bidDeductible" placeholder="1500" required />
                                 </div>
                             </div>
 
                             <div class="mb-4">
-                                <label class="form-label d-block mb-1 small fw-bold">תמצית פוליסה והטבות (טקסט חופשי)</label>
+                                <label class="form-label d-block mb-1 small fw-bold">@L["AgentPolicySummaryLabel"]</label>
                                 <textarea class="form-control" rows="2" @bind="bidSummary" placeholder="כיסוי שמשות ללא השתתפות עצמית, רכב חלופי תוך 24 שעות..."></textarea>
                             </div>
 
@@ -230,7 +230,7 @@
                                 {
                                     <span class="spinner-border spinner-border-sm me-2" role="status"></span>
                                 }
-                                שלח הצעה למבוטח ✓
+                                @L["AgentSendBid"]
                             </button>
                         </form>
 
@@ -301,7 +301,7 @@
         }
         catch (Exception ex)
         {
-            errorMessage = $"שגיאה בטעינת הבקשות: {ex.Message}";
+            errorMessage = L["AgentErrorLoadRequests", ex.Message];
         }
         finally
         {
@@ -326,7 +326,7 @@
 
         if (annual <= 0 || bidDeductible == null || string.IsNullOrWhiteSpace(bidCompany) || string.IsNullOrWhiteSpace(bidAgentName))
         {
-            errorMessage = "נא למלא את שדות החובה ולציין לפחות מחיר מקיף/צד ג' או חובה.";
+            errorMessage = L["AgentErrorNoRequest"];
             return;
         }
 
@@ -352,7 +352,7 @@
             var res = await Http.PostAsJsonAsync(uri, bidPayload);
             if (res.IsSuccessStatusCode)
             {
-                toastMessage = "הצעת המחיר נשלחה בהצלחה ונשמרה במסד הנתונים!";
+                toastMessage = L["AgentSuccessBid"];
                 selectedRequest = null;
                 bidComprehensive = null;
                 bidMandatory = null;
@@ -362,12 +362,12 @@
             else
             {
                 var errText = await res.Content.ReadAsStringAsync();
-                errorMessage = $"שגיאה בהגשת ההצעה: {errText}";
+                errorMessage = L["AgentErrorSubmitBid", errText];
             }
         }
         catch (Exception ex)
         {
-            errorMessage = $"שגיאת תקשורת: {ex.Message}";
+            errorMessage = L["AgentErrorCommunication", ex.Message];
         }
         finally
         {

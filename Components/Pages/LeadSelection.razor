@@ -3,6 +3,7 @@
 @using Microsoft.FluentUI.AspNetCore.Components
 @using System.Net.Http.Json
 @using BitAi.Insurance.Web.Services
+@inject IStringLocalizer<SharedResource> L
 @inject HttpClient Http
 @inject NavigationManager Nav
 @inject AgentStateService AgentState
@@ -10,24 +11,24 @@
 @inject ILogger<LeadSelection> Logger
 @implements IDisposable
 
-<PageTitle>BitAi - בחירת לידים לסוכנים</PageTitle>
+<PageTitle>@L["LeadSelectionPageTitle"]</PageTitle>
 
 <div class="container lead-selection-page my-1">
     <!-- Page Header Card -->
     <fluent-card style="display: block; width: 100%; border-radius: 12px; border: 1px solid #e2e8f0; background-color: white;" class="p-2 mb-2">
         <div class="row align-items-center g-1">
             <div class="col-md-6">
-                <h1 class="fw-bold text-dark fs-6 m-0">🛒 בחירת לידים ורכישה</h1>
-                <p class="text-muted small m-0">מיון, סינון, פגינציה ורכישת לידים בזמן אמת.</p>
+                <h1 class="fw-bold text-dark fs-6 m-0">@L["LeadSelectionHeaderTitle"]</h1>
+                <p class="text-muted small m-0">@L["LeadSelectionHeaderSubtitle"]</p>
             </div>
             <div class="col-md-6">
                 <div class="row g-1 align-items-center bg-light p-1 rounded-3 border">
                     <div class="col-md-6">
-                        <label class="form-label mb-1 small fw-bold text-dark">שם הסוכן הרוכש <span class="text-danger">*</span></label>
+                        <label class="form-label mb-1 small fw-bold text-dark">@L["LeadSelectionAgentNameLabel"] <span class="text-danger">*</span></label>
                         <input type="text" class="form-control form-control-sm" @bind="agentName" placeholder="ישראל ישראלי" />
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label mb-1 small fw-bold text-dark">סוכנות / חברת ביטוח</label>
+                        <label class="form-label mb-1 small fw-bold text-dark">@L["LeadSelectionCompanyLabel"]</label>
                         <select class="form-select form-select-sm" @bind="companyName">
                             <option value="הפניקס">הפניקס</option>
                             <option value="הראל">הראל</option>
@@ -51,25 +52,25 @@
                     <span class="input-group-text bg-light border-end-0 text-muted">🔍</span>
                     <input type="text" class="form-control border-start-0 ps-0" 
                            @bind="searchText" @bind:event="oninput" @bind:after="OnFilterChanged" 
-                           placeholder="חיפוש חופשי לפי שם, לוחית, יצרן, דגם..." />
+                           placeholder="@L["LeadSelectionSearchPlaceholder"]" />
                 </div>
             </div>
             <div class="col-md-3">
                 <select class="form-select form-select-sm" @bind="selectedCoverageFilter" @bind:after="OnFilterChanged">
-                    <option value="">כל סוגי הכיסוי</option>
-                    <option value="מקיף">מקיף</option>
-                    <option value="צד ג">צד ג'</option>
-                    <option value="חובה">חובה</option>
+                    <option value="">@L["LeadSelectionCoverageAll"]</option>
+                    <option value="מקיף">@L["LeadSelectionCoverageComprehensive"]</option>
+                    <option value="צד ג">@L["LeadSelectionCoverageThirdParty"]</option>
+                    <option value="חובה">@L["LeadSelectionCoverageMandatory"]</option>
                 </select>
             </div>
             <div class="col-md-4 text-start d-flex justify-content-end gap-2">
-                <button class="btn btn-outline-secondary btn-sm px-2 fw-semibold" @onclick="LoadLeadsAsync">רענן 🔄</button>
+                <button class="btn btn-outline-secondary btn-sm px-2 fw-semibold" @onclick="LoadLeadsAsync">@L["LeadSelectionRefresh"]</button>
                 <button class="btn btn-primary btn-sm px-3 fw-semibold" @onclick="PurchaseSelectedLeadsWithConfirmationAsync" disabled="@(selectedRequestIds.Count == 0 || isPurchasing)">
                     @if (isPurchasing)
                     {
                         <span class="spinner-border spinner-border-sm me-2" role="status"></span>
                     }
-                    רכוש @selectedRequestIds.Count לידים שנבחרו 🛒
+                    @L["LeadSelectionPurchaseSelected", selectedRequestIds.Count]
                 </button>
             </div>
         </div>
@@ -89,7 +90,7 @@
         {
             <div class="text-center py-4 text-muted small">
                 <span class="spinner-border spinner-border-sm me-2" role="status"></span>
-                טוען לידים פתוחים ממאגר הנתונים...
+                @L["LeadSelectionLoading"]
             </div>
         }
         else
@@ -103,7 +104,7 @@
                                 style="width: 100%;">
                 
                 <!-- Selection Column -->
-                <TemplateColumn Title="בחירה" Align="Align.Center">
+                <TemplateColumn Title="@L["LeadSelectionSelection"]" Align="Align.Center">
                     <HeaderCellItemTemplate>
                         <input type="checkbox" class="form-check-input" checked="@isAllSelected" @onchange="ToggleSelectAll" />
                     </HeaderCellItemTemplate>
@@ -118,48 +119,48 @@
                 </TemplateColumn>
 
                 <!-- Date Created -->
-                <PropertyColumn Property="@(p => p.CreatedAt)" Title="תאריך יצירה" Format="dd/MM/yyyy HH:mm" Sortable="true" InitialSortDirection="SortDirection.Descending" />
+                <PropertyColumn Property="@(p => p.CreatedAt)" Title="@L["LeadSelectionCreatedAt"]" Format="dd/MM/yyyy HH:mm" Sortable="true" InitialSortDirection="SortDirection.Descending" />
 
                 <!-- Plate Number -->
-                <TemplateColumn Title="לוחית רישוי" Sortable="true" SortBy="@(GridSort<InsuranceRequestDto>.ByAscending(p => p.CarPlateNumber))">
+                <TemplateColumn Title="@L["LeadSelectionPlate"]" Sortable="true" SortBy="@(GridSort<InsuranceRequestDto>.ByAscending(p => p.CarPlateNumber))">
                     <span class="badge bg-warning text-dark border border-dark px-2 py-1 fs-13 font-monospace">@context.CarPlateNumber</span>
                 </TemplateColumn>
 
                 <!-- Vehicle Details -->
-                <TemplateColumn Title="רכב" Sortable="true" SortBy="@(GridSort<InsuranceRequestDto>.ByAscending(p => p.CarManufacturer))">
+                <TemplateColumn Title="@L["LeadSelectionVehicle"]" Sortable="true" SortBy="@(GridSort<InsuranceRequestDto>.ByAscending(p => p.CarManufacturer))">
                     <div class="fw-bold">@context.CarManufacturer @context.CarModel</div>
-                    <div class="small text-muted">שנת @(context.CarYear?.ToString() ?? "-") | @(context.CarType ?? "נוסעים")</div>
+                    <div class="small text-muted">@L["AgentYear"] @(context.CarYear?.ToString() ?? "-") | @(context.CarType ?? L["LeadSelectionPassengers"])</div>
                 </TemplateColumn>
 
                 <!-- Driver Details -->
-                <TemplateColumn Title="נהג" Sortable="true" SortBy="@(GridSort<InsuranceRequestDto>.ByAscending(p => p.DriverFullName))">
+                <TemplateColumn Title="@L["LeadSelectionDriver"]" Sortable="true" SortBy="@(GridSort<InsuranceRequestDto>.ByAscending(p => p.DriverFullName))">
                     <div class="fw-bold">@context.DriverFullName</div>
                     <div class="small text-muted">📞 @context.DriverPhone</div>
                 </TemplateColumn>
 
                 <!-- Driver Age & License -->
-                <TemplateColumn Title="גיל וותק" Sortable="true" SortBy="@(GridSort<InsuranceRequestDto>.ByAscending(p => p.DriverAge))">
-                    <div>גיל: <strong>@(context.DriverAge?.ToString() ?? "-")</strong></div>
-                    <div class="small text-muted">ותק: @(context.LicenseYears?.ToString() ?? "-") שנים</div>
+                <TemplateColumn Title="@L["LeadSelectionAgeLicense"]" Sortable="true" SortBy="@(GridSort<InsuranceRequestDto>.ByAscending(p => p.DriverAge))">
+                    <div>@L["AgentAge"] <strong>@(context.DriverAge?.ToString() ?? "-")</strong></div>
+                    <div class="small text-muted">@L["AgentLicenseYears"] @(context.LicenseYears?.ToString() ?? "-") @L["AgentYear"]</div>
                 </TemplateColumn>
 
                 <!-- Coverage Type -->
-                <TemplateColumn Title="סוג כיסוי" Sortable="true" SortBy="@(GridSort<InsuranceRequestDto>.ByAscending(p => p.CoverageType))">
+                <TemplateColumn Title="@L["LeadSelectionCoverage"]" Sortable="true" SortBy="@(GridSort<InsuranceRequestDto>.ByAscending(p => p.CoverageType))">
                     <span class="badge bg-light text-dark border px-3 py-1.5 fs-13">@context.CoverageType</span>
                 </TemplateColumn>
 
                 <!-- Purchase Status -->
-                <TemplateColumn Title="סטטוס רכישה" Align="Align.Center">
+                <TemplateColumn Title="@L["LeadSelectionPurchaseStatus"]" Align="Align.Center">
                     @{
                         bool isPurchased = purchasedLeadIds.Contains(context.Id);
                     }
                     @if (isPurchased)
                     {
-                        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1.5 rounded-pill">✓ נרכש על ידך</span>
+                        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1.5 rounded-pill">@L["LeadSelectionPurchasedByYou"]</span>
                     }
                     else
                     {
-                        <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-3 py-1.5 rounded-pill">פתוח לרכישה</span>
+                        <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-3 py-1.5 rounded-pill">@L["LeadSelectionOpenForPurchase"]</span>
                     }
                 </TemplateColumn>
                 </FluentDataGrid>
@@ -169,7 +170,7 @@
             <div class="mt-2 d-flex justify-content-between align-items-center border-top pt-2 small">
                 <FluentPaginator State="@pagination" />
                 <div class="text-muted small">
-                    סה"כ @FilteredLeadsQuery.Count() לידים נמצאו
+                    @L["LeadSelectionTotalFound", FilteredLeadsQuery.Count()]
                 </div>
             </div>
         }
@@ -209,7 +210,7 @@
         catch (Exception ex)
         {
             Logger.LogError(ex, "LeadSelection.OnInitializedAsync failed");
-            statusMessage = "שגיאה באתחול העמוד.";
+                statusMessage = "שגיאה באתחול העמוד.";
             statusMessageClass = "alert-danger";
         }
     }
@@ -249,7 +250,7 @@
         catch (Exception ex)
         {
             Logger.LogError(ex, "LeadSelection.SyncAgentFromState failed");
-            statusMessage = "שגיאה בטעינת פרטי הסוכן.";
+            statusMessage = L["LeadSelectionLoadAgentError"];
             statusMessageClass = "alert-danger";
         }
     }
@@ -273,7 +274,7 @@
         catch (Exception ex)
         {
             Logger.LogError(ex, "LeadSelection.LoadLeadsAsync failed");
-            statusMessage = $"שגיאה בטעינת הנתונים: {ex.Message}";
+            statusMessage = L["LeadSelectionLoadingRequests", ex.Message];
             statusMessageClass = "alert-danger";
         }
         finally
@@ -311,7 +312,7 @@
             catch (Exception ex)
             {
                 Logger.LogError(ex, "LeadSelection.FilteredLeadsQuery failed");
-                statusMessage = "שגיאה בסינון הלידים.";
+                statusMessage = L["LeadSelectionFilterError"];
                 statusMessageClass = "alert-danger";
                 return Enumerable.Empty<InsuranceRequestDto>().AsQueryable();
             }
@@ -327,7 +328,7 @@
         catch (Exception ex)
         {
             Logger.LogError(ex, "LeadSelection.OnFilterChanged failed");
-            statusMessage = "שגיאה בעדכון הסינון.";
+            statusMessage = L["LeadSelectionFilterUpdateError"];
             statusMessageClass = "alert-danger";
         }
     }
@@ -348,7 +349,7 @@
         catch (Exception ex)
         {
             Logger.LogError(ex, "LeadSelection.ToggleLeadSelection failed for leadId {LeadId}", leadId);
-            statusMessage = "שגיאה בבחירת ליד.";
+            statusMessage = L["LeadSelectionPickError"];
             statusMessageClass = "alert-danger";
         }
     }
@@ -384,7 +385,7 @@
         catch (Exception ex)
         {
             Logger.LogError(ex, "LeadSelection.ToggleSelectAll failed");
-            statusMessage = "שגיאה בבחירה קבוצתית של לידים.";
+            statusMessage = L["LeadSelectionBulkPickError"];
             statusMessageClass = "alert-danger";
         }
     }
@@ -400,18 +401,18 @@
 
             if (string.IsNullOrWhiteSpace(agentName))
             {
-                statusMessage = "נא למלא את שם הסוכן הרוכש.";
+                statusMessage = L["LeadSelectionPurchaseNeedInfo"];
                 statusMessageClass = "alert-danger";
-                ToastService.ShowError("נא למלא את שם הסוכן הרוכש.", 5000, "חסר מידע");
+                ToastService.ShowError(L["LeadSelectionAgentRequired"], 5000, L["LeadSelectionPurchaseNeedInfo"]);
                 return;
             }
 
             var selectedLeads = SelectedLeadsForConfirmation;
             if (!selectedLeads.Any())
             {
-                statusMessage = "אין לידים זמינים לרכישה מתוך הבחירה.";
+                statusMessage = L["LeadSelectionNoAvailableSelected"];
                 statusMessageClass = "alert-warning";
-                ToastService.ShowWarning("אין לידים זמינים לרכישה מתוך הבחירה.", 5000, "אין פריטים לרכישה");
+                ToastService.ShowWarning(L["LeadSelectionNoAvailableSelected"], 5000, L["LeadSelectionPurchaseNoIds"]);
                 return;
             }
 
@@ -421,9 +422,9 @@
         catch (Exception ex)
         {
             Logger.LogError(ex, "LeadSelection.PurchaseSelectedLeadsWithConfirmationAsync failed");
-            statusMessage = $"לא ניתן להציג אישור רכישה: {ex.Message}";
+            statusMessage = L["LeadSelectionOpenConfirmError", ex.Message];
             statusMessageClass = "alert-danger";
-            ToastService.ShowError("שגיאה בהצגת אישור רכישה.", 6000, "שגיאה");
+            ToastService.ShowError(L["LeadSelectionOpenConfirmError", ex.Message], 6000, L["LeadSelectionPurchaseHelp"]);
             await InvokeAsync(StateHasChanged);
         }
     }
@@ -437,7 +438,7 @@
         catch (Exception ex)
         {
             Logger.LogError(ex, "LeadSelection.ClosePurchaseDialog failed");
-            statusMessage = "שגיאה בסגירת חלון האישור.";
+            statusMessage = L["LeadSelectionCloseDialogError"];
             statusMessageClass = "alert-danger";
         }
     }
@@ -452,7 +453,7 @@
         catch (Exception ex)
         {
             Logger.LogError(ex, "LeadSelection.ConfirmPurchaseFromDialogAsync failed");
-            statusMessage = $"שגיאה באישור הרכישה: {ex.Message}";
+            statusMessage = L["LeadSelectionConfirmDialogError", ex.Message];
             statusMessageClass = "alert-danger";
             await InvokeAsync(StateHasChanged);
         }
@@ -468,7 +469,7 @@
 
         if (string.IsNullOrWhiteSpace(agentName))
         {
-            statusMessage = "נא למלא את שם הסוכן הרוכש.";
+            statusMessage = L["LeadSelectionPurchaseNeedInfo"];
             statusMessageClass = "alert-danger";
             return;
         }
@@ -489,25 +490,25 @@
             var res = await Http.PostAsJsonAsync(purchaseUri, requestBody);
             if (res.IsSuccessStatusCode)
             {
-                statusMessage = $"✓ {requestIdsToPurchase.Count} לידים נרכשו בהצלחה ונרשמו במסד הנתונים עבור {agentName} ({companyName})!";
+                statusMessage = L["LeadSelectionPurchaseSuccess", requestIdsToPurchase.Count, agentName, companyName];
                 statusMessageClass = "alert-success";
-                ToastService.ShowSuccess($"{requestIdsToPurchase.Count} לידים נרכשו בהצלחה.", 5000, "הרכישה הושלמה");
+                ToastService.ShowSuccess(L["LeadSelectionPurchaseSuccess", requestIdsToPurchase.Count, agentName, companyName], 5000, L["LeadSelectionModalConfirm"]);
                 await LoadLeadsAsync();
             }
             else
             {
                 var err = await res.Content.ReadAsStringAsync();
-                statusMessage = $"שגיאה ברכישת הלידים: {err}";
+                statusMessage = L["LeadSelectionPurchaseFailed", err];
                 statusMessageClass = "alert-danger";
-                ToastService.ShowError("הרכישה נכשלה. בדוק פרטים ונסה שוב.", 6000, "שגיאת רכישה");
+                ToastService.ShowError(L["LeadSelectionPurchaseFailed", err], 6000, L["LeadSelectionModalConfirm"]);
             }
         }
         catch (Exception ex)
         {
             Logger.LogError(ex, "LeadSelection.PurchaseSelectedLeadsAsync failed");
-            statusMessage = $"שגיאת תקשורת: {ex.Message}";
+            statusMessage = L["LeadSelectionPurchaseError", ex.Message];
             statusMessageClass = "alert-danger";
-            ToastService.ShowError("שגיאת תקשורת בזמן רכישה.", 6000, "שגיאת תקשורת");
+            ToastService.ShowError(L["LeadSelectionPurchaseError", ex.Message], 6000, L["LeadSelectionModalConfirm"]);
         }
         finally
         {
@@ -523,18 +524,17 @@
             <div class="modal-content shadow-lg border-0" style="border-radius: 18px; overflow: hidden;">
                 <div class="modal-header bg-white border-bottom">
                     <div>
-                        <h5 class="modal-title fw-bold mb-0 fs-6">אישור רכישת לידים</h5>
-                        <div class="text-muted small">בדוק את הפרטים לפני המשך הרכישה</div>
+                        <h5 class="modal-title fw-bold mb-0 fs-6">@L["LeadSelectionPurchaseApproved"]</h5>
+                        <div class="text-muted small">@L["LeadSelectionPurchaseHelp"]</div>
                     </div>
                     <button type="button" class="btn-close" aria-label="Close" @onclick="ClosePurchaseDialog"></button>
                 </div>
                 <div class="modal-body bg-white py-2">
                     <div class="mb-2 small">
-                        אתה עומד לרכוש <strong>@SelectedLeadsForConfirmation.Count</strong> לידים עבור
-                        <strong>@agentName</strong>
+                        @L["LeadSelectionPurchaseCount", SelectedLeadsForConfirmation.Count, agentName]
                         @if (!string.IsNullOrWhiteSpace(companyName))
                         {
-                            <span>(@companyName)</span>
+                            <span>@L["LeadSelectionPurchaseCompanySuffix", companyName]</span>
                         }
                     </div>
 
@@ -542,18 +542,20 @@
                         <table class="table table-sm align-middle mb-0 small">
                             <thead class="table-light sticky-top">
                                 <tr>
-                                    <th>לוחית</th>
-                                    <th>נהג</th>
-                                    <th>טלפון</th>
-                                    <th>רכב</th>
-                                    <th>כיסוי</th>
+                                    <th>@L["LeadSelectionModalPlate"]</th>
+                                    <th>@L["LeadSelectionModalDriver"]</th>
+                                    <th>@L["LeadSelectionModalPhone"]</th>
+                                    <th>@L["LeadSelectionModalVehicle"]</th>
+                                    <th>@L["LeadSelectionModalCoverage"]</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach (var lead in SelectedLeadsForConfirmation)
                                 {
                                     <tr>
-                                        <td class="font-monospace">@lead.CarPlateNumber</td>
+                                        <td>
+                                            <span class="badge bg-warning text-dark border border-dark px-2 py-1 font-monospace">@lead.CarPlateNumber</span>
+                                        </td>
                                         <td>@lead.DriverFullName</td>
                                         <td>@lead.DriverPhone</td>
                                         <td>@lead.CarManufacturer @lead.CarModel (@(lead.CarYear?.ToString() ?? "-"))</td>
@@ -565,13 +567,13 @@
                     </div>
                 </div>
                 <div class="modal-footer bg-white border-top d-flex justify-content-end gap-2 py-2">
-                    <button type="button" class="btn btn-outline-secondary btn-sm" @onclick="ClosePurchaseDialog">ביטול</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" @onclick="ClosePurchaseDialog">@L["LeadSelectionModalCancel"]</button>
                     <button type="button" class="btn btn-primary btn-sm" @onclick="ConfirmPurchaseFromDialogAsync" disabled="@isPurchasing">
                         @if (isPurchasing)
                         {
                             <span class="spinner-border spinner-border-sm me-2" role="status"></span>
                         }
-                        אשר רכישה
+                        @L["LeadSelectionModalConfirm"]
                     </button>
                 </div>
             </div>

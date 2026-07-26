@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppBrandName" xml:space="preserve">
+    <value>BitAi</value>
+  </data>
+  <data name="AppBrandSubtitle" xml:space="preserve">
+    <value>מערכת סוכנים חכמה</value>
+  </data>
+  <data name="NavMenuTitle" xml:space="preserve">
+    <value>תפריט ניווט</value>
+  </data>
+  <data name="NavAgentOffers" xml:space="preserve">
+    <value>סוכנים - הגשת הצעות</value>
+  </data>
+  <data name="NavAgentLogin" xml:space="preserve">
+    <value>התחברות סוכנים</value>
+  </data>
+  <data name="NavLeadSelection" xml:space="preserve">
+    <value>סוכנים - בחירת לידים</value>
+  </data>
+  <data name="NavInsured" xml:space="preserve">
+    <value>מבוטחים</value>
+  </data>
+  <data name="NavCounter" xml:space="preserve">
+    <value>Counter</value>
+  </data>
+  <data name="NavWeather" xml:space="preserve">
+    <value>Weather</value>
+  </data>
+  <data name="MainLayoutShowMenu" xml:space="preserve">
+    <value>הצג תפריט</value>
+  </data>
+  <data name="LoginPageTitle" xml:space="preserve">
+    <value>BitAi - כניסת סוכנים מורשים</value>
+  </data>
+  <data name="LoginBrandTitle" xml:space="preserve">
+    <value>BitAi Insurance</value>
+  </data>
+  <data name="LoginBrandSubtitle" xml:space="preserve">
+    <value>פורטל סוכנים ופיננסים מתקדם</value>
+  </data>
+  <data name="LoginFormTitle" xml:space="preserve">
+    <value>התחברות למערכת המנהלים והסוכנים</value>
+  </data>
+  <data name="LoginFormSubtitle" xml:space="preserve">
+    <value>הזן את פרטי ההתחברות של הסוכנות לקבלת גישה</value>
+  </data>
+  <data name="LoginUsernameLabel" xml:space="preserve">
+    <value>שם משתמש סוכן / קוד מורשה</value>
+  </data>
+  <data name="LoginUsernamePlaceholder" xml:space="preserve">
+    <value>הזן שם משתמש (לדוגמה: israel)</value>
+  </data>
+  <data name="LoginPasswordLabel" xml:space="preserve">
+    <value>סיסמה אישית</value>
+  </data>
+  <data name="LoginForgotPassword" xml:space="preserve">
+    <value>שכחת סיסמה?</value>
+  </data>
+  <data name="LoginRememberMe" xml:space="preserve">
+    <value>זכור אותי במכשיר זה</value>
+  </data>
+  <data name="LoginButton" xml:space="preserve">
+    <value>התחבר למערכת הסוכנים</value>
+  </data>
+  <data name="LoginQuickAccessTitle" xml:space="preserve">
+    <value>כניסה מהירה (סוכנים רשומים לבדיקה):</value>
+  </data>
+  <data name="LoginDemoSandbox" xml:space="preserve">
+    <value>Demo Sandbox</value>
+  </data>
+  <data name="LoginQuickUserIsrael" xml:space="preserve">
+    <value>ישראל ישראלי</value>
+  </data>
+  <data name="LoginQuickUserIsraelCompany" xml:space="preserve">
+    <value>הפניקס</value>
+  </data>
+  <data name="LoginQuickUserDavid" xml:space="preserve">
+    <value>דוד כהן</value>
+  </data>
+  <data name="LoginQuickUserDavidCompany" xml:space="preserve">
+    <value>הראל</value>
+  </data>
+  <data name="LoginQuickUserSarah" xml:space="preserve">
+    <value>שרה לוי</value>
+  </data>
+  <data name="LoginQuickUserSarahCompany" xml:space="preserve">
+    <value>מנורה</value>
+  </data>
+  <data name="LoginFooterSecurity" xml:space="preserve">
+    <value>256-bit SSL | PostgreSQL Auth</value>
+  </data>
+  <data name="LoginFooterCopyright" xml:space="preserve">
+    <value>© 2026 BitAi Enterprise</value>
+  </data>
+  <data name="LoginErrorMissingFields" xml:space="preserve">
+    <value>נא למלא את שם המשתמש והסיסמה.</value>
+  </data>
+  <data name="LoginLoadingVerifyUser" xml:space="preserve">
+    <value>מאמת פרטי משתמש...</value>
+  </data>
+  <data name="LoginLoadingVerifyCredentials" xml:space="preserve">
+    <value>מאמת פרטי התחברות...</value>
+  </data>
+  <data name="LoginLoadingDatabase" xml:space="preserve">
+    <value>מתחבר לבסיס נתונים PostgreSQL...</value>
+  </data>
+  <data name="LoginLoadingProfile" xml:space="preserve">
+    <value>טוען פרופיל סוכן ונתונים...</value>
+  </data>
+  <data name="LoginSuccess" xml:space="preserve">
+    <value>שלום {0}, התחברת בהצלחה! מעביר לפורטל...</value>
+  </data>
+  <data name="LoginErrorInvalid" xml:space="preserve">
+    <value>שם משתמש או סיסמה שגויים.</value>
+  </data>
+  <data name="LoginErrorCommunication" xml:space="preserve">
+    <value>שגיאת תקשורת: {0}</value>
+  </data>
+  <data name="HeaderActiveNow" xml:space="preserve">
+    <value>מחובר כעת</value>
+  </data>
+  <data name="HeaderActiveAgent" xml:space="preserve">
+    <value>סוכן פעיל ✓</value>
+  </data>
+  <data name="HeaderLoginLogs" xml:space="preserve">
+    <value>יומן התחברויות 📋</value>
+  </data>
+  <data name="HeaderSwitchAgent" xml:space="preserve">
+    <value>החלף סוכן 👤</value>
+  </data>
+  <data name="HeaderLogout" xml:space="preserve">
+    <value>התנתק 🚪</value>
+  </data>
+  <data name="HeaderSwitchTitle" xml:space="preserve">
+    <value>🔐 התחברות והחלפת סוכן</value>
+  </data>
+  <data name="HeaderUsernameLabel" xml:space="preserve">
+    <value>שם משתמש</value>
+  </data>
+  <data name="HeaderPasswordLabel" xml:space="preserve">
+    <value>סיסמה</value>
+  </data>
+  <data name="HeaderLoginButton" xml:space="preserve">
+    <value>התחבר למערכת 🔑</value>
+  </data>
+  <data name="HeaderAgentsPrompt" xml:space="preserve">
+    <value>או בחר מהסוכנים הרשומים במערכת:</value>
+  </data>
+  <data name="HeaderChoose" xml:space="preserve">
+    <value>בחר ➔</value>
+  </data>
+  <data name="HeaderLogsTitle" xml:space="preserve">
+    <value>📋 יומן התחברויות סוכנים (PostgreSQL Database Log)</value>
+  </data>
+  <data name="HeaderLoadingLogs" xml:space="preserve">
+    <value>טוען נתוני התחברות...</value>
+  </data>
+  <data name="HeaderNoLogs" xml:space="preserve">
+    <value>אין רישומי התחברות במערכת.</value>
+  </data>
+  <data name="HeaderLoginTime" xml:space="preserve">
+    <value>זמן התחברות</value>
+  </data>
+  <data name="HeaderAgentUser" xml:space="preserve">
+    <value>סוכן / משתמש</value>
+  </data>
+  <data name="HeaderCompany" xml:space="preserve">
+    <value>חברה / סוכנות</value>
+  </data>
+  <data name="HeaderIPAddress" xml:space="preserve">
+    <value>כתובת IP</value>
+  </data>
+  <data name="HeaderStatus" xml:space="preserve">
+    <value>סטטוס</value>
+  </data>
+  <data name="HeaderSuccess" xml:space="preserve">
+    <value>הצלחה ✓</value>
+  </data>
+  <data name="HeaderFailed" xml:space="preserve">
+    <value>נכשל ✗</value>
+  </data>
+  <data name="HeaderMissingLogin" xml:space="preserve">
+    <value>נא למלא שם משתמש וסיסמה.</value>
+  </data>
+  <data name="HeaderInvalidLogin" xml:space="preserve">
+    <value>שם משתמש או סיסמה שגויים.</value>
+  </data>
+  <data name="HeaderLoginCommunication" xml:space="preserve">
+    <value>שגיאת התחברות: {0}</value>
+  </data>
+  <data name="AgentPageTitle" xml:space="preserve"><value>BitAi - פורטל סוכנים</value></data>
+  <data name="AgentPageHeaderTitle" xml:space="preserve"><value>לידים ובקשות ביטוח פעילות (Fluent UI)</value></data>
+  <data name="AgentPageHeaderSubtitle" xml:space="preserve"><value>צפה בבקשות של מבוטחים והגש הצעות מחיר מותאמות אישית בזמן אמת.</value></data>
+  <data name="AgentRefreshList" xml:space="preserve"><value>רענן רשימה 🔄</value></data>
+  <data name="AgentLoadingRequests" xml:space="preserve"><value>טוען בקשות ביטוח ממאגר PostgreSQL...</value></data>
+  <data name="AgentNoRequests" xml:space="preserve"><value>אין בקשות ביטוח פעילות במערכת כרגע.</value></data>
+  <data name="AgentDate" xml:space="preserve"><value>תאריך</value></data>
+  <data name="AgentVehicle" xml:space="preserve"><value>רכב</value></data>
+  <data name="AgentDriver" xml:space="preserve"><value>נהג</value></data>
+  <data name="AgentCoverageType" xml:space="preserve"><value>סוג כיסוי</value></data>
+  <data name="AgentAction" xml:space="preserve"><value>פעולה</value></data>
+  <data name="AgentShowRequest" xml:space="preserve"><value>הצג פנייה</value></data>
+  <data name="AgentSelected" xml:space="preserve"><value>נבחר ✓</value></data>
+  <data name="AgentNoSelectionTitle" xml:space="preserve"><value>לא נבחר ליד</value></data>
+  <data name="AgentNoSelectionText" xml:space="preserve"><value>בחר בקשת ביטוח מהרשימה מצד ימין כדי לראות פרטים מלאים ולהגיש הצעת מחיר.</value></data>
+  <data name="AgentDetailsTitle" xml:space="preserve"><value>📋 פרטי בקשת ביטוח</value></data>
+  <data name="AgentSelectedCoverageBadge" xml:space="preserve"><value>{0}</value></data>
+  <data name="AgentCarDetailsTitle" xml:space="preserve"><value>🚗 פרטי הרכב</value></data>
+  <data name="AgentPlateNumber" xml:space="preserve"><value>מספר רישוי:</value></data>
+  <data name="AgentYear" xml:space="preserve"><value>שנת ייצור:</value></data>
+  <data name="AgentManufacturer" xml:space="preserve"><value>יצרן:</value></data>
+  <data name="AgentModel" xml:space="preserve"><value>דגם:</value></data>
+  <data name="AgentVehicleType" xml:space="preserve"><value>סוג/מרכב:</value></data>
+  <data name="AgentHistoryTitle" xml:space="preserve"><value>👨‍✈️ פרופיל נהגים והיסטוריה (3 שנים אחרונות)</value></data>
+  <data name="AgentFullName" xml:space="preserve"><value>שם מלא:</value></data>
+  <data name="AgentPhone" xml:space="preserve"><value>טלפון:</value></data>
+  <data name="AgentAge" xml:space="preserve"><value>גיל:</value></data>
+  <data name="AgentLicenseYears" xml:space="preserve"><value>ותק רישיון:</value></data>
+  <data name="AgentContinuousInsurance" xml:space="preserve"><value>רצף ביטוחי:</value></data>
+  <data name="AgentClaims" xml:space="preserve"><value>תביעות:</value></data>
+  <data name="AgentRevocations" xml:space="preserve"><value>שלילות רישיון:</value></data>
+  <data name="AgentInjuryAccidents" xml:space="preserve"><value>תאונות גוף:</value></data>
+  <data name="AgentCustomerNotes" xml:space="preserve"><value>הערות לקוח:</value></data>
+  <data name="AgentAddonsTitle" xml:space="preserve"><value>➕ תוספות מבוקשות</value></data>
+  <data name="AgentGlass" xml:space="preserve"><value>🔮 שמשות</value></data>
+  <data name="AgentRoadside" xml:space="preserve"><value>🛠️ גרירה</value></data>
+  <data name="AgentReplacementCar" xml:space="preserve"><value>🚗 רכב חלופי</value></data>
+  <data name="AgentNoAddons" xml:space="preserve"><value>ללא הרחבות נוספות</value></data>
+  <data name="AgentBidTitle" xml:space="preserve"><value>✍️ הגשת הצעת מחיר של הסוכנות</value></data>
+  <data name="AgentInsurerLabel" xml:space="preserve"><value>חברת ביטוח (מבטח)</value></data>
+  <data name="AgentSubmittingAgentLabel" xml:space="preserve"><value>שם הסוכן המגיש</value></data>
+  <data name="AgentComprehensivePriceLabel" xml:space="preserve"><value>מחיר מקיף / צד ג' (₪)</value></data>
+  <data name="AgentMandatoryPriceLabel" xml:space="preserve"><value>מחיר ביטוח חובה (₪)</value></data>
+  <data name="AgentDeductibleLabel" xml:space="preserve"><value>השתתפות עצמית (₪)</value></data>
+  <data name="AgentPolicySummaryLabel" xml:space="preserve"><value>תמצית פוליסה והטבות (טקסט חופשי)</value></data>
+  <data name="AgentSendBid" xml:space="preserve"><value>שלח הצעה למבוטח ✓</value></data>
+  <data name="AgentChooseCompany" xml:space="preserve"><value>בחר חברה...</value></data>
+  <data name="AgentPassengerType" xml:space="preserve"><value>נוסעים</value></data>
+  <data name="AgentYesContinuous" xml:space="preserve"><value>כן (רצוף)</value></data>
+  <data name="AgentNo" xml:space="preserve"><value>לא</value></data>
+  <data name="AgentNoClaimsText" xml:space="preserve"><value>ללא תביעות</value></data>
+  <data name="AgentSelectRequestFallback" xml:space="preserve"><value>הצג פנייה</value></data>
+  <data name="AgentBidInputPlaceholder" xml:space="preserve"><value>ישראל ישראלי</value></data>
+  <data name="AgentLoadingRequestsSpinner" xml:space="preserve"><value>טוען בקשות ביטוח ממאגר PostgreSQL...</value></data>
+  <data name="AgentErrorLoadRequests" xml:space="preserve"><value>שגיאה בטעינת הבקשות: {0}</value></data>
+  <data name="AgentErrorNoRequest" xml:space="preserve"><value>נא למלא את שדות החובה ולציין לפחות מחיר מקיף/צד ג' או חובה.</value></data>
+  <data name="AgentErrorSubmitBid" xml:space="preserve"><value>שגיאה בהגשת ההצעה: {0}</value></data>
+  <data name="AgentErrorCommunication" xml:space="preserve"><value>שגיאת תקשורת: {0}</value></data>
+  <data name="AgentSuccessBid" xml:space="preserve"><value>הצעת המחיר נשלחה בהצלחה ונשמרה במסד הנתונים!</value></data>
+  <data name="AgentUnknown" xml:space="preserve"><value>לא ידוע</value></data>
+  <data name="AgentNoSelectionPlaceholderText" xml:space="preserve"><value>בחר בקשת ביטוח מהרשימה מצד ימין כדי לראות פרטים מלאים ולהגיש הצעת מחיר.</value></data>
+  <data name="LeadSelectionPageTitle" xml:space="preserve"><value>BitAi - בחירת לידים לסוכנים</value></data>
+  <data name="LeadSelectionHeaderTitle" xml:space="preserve"><value>🛒 בחירת לידים ורכישה</value></data>
+  <data name="LeadSelectionHeaderSubtitle" xml:space="preserve"><value>מיון, סינון, פגינציה ורכישת לידים בזמן אמת.</value></data>
+  <data name="LeadSelectionAgentNameLabel" xml:space="preserve"><value>שם הסוכן הרוכש</value></data>
+  <data name="LeadSelectionCompanyLabel" xml:space="preserve"><value>סוכנות / חברת ביטוח</value></data>
+  <data name="LeadSelectionSearchPlaceholder" xml:space="preserve"><value>חיפוש חופשי לפי שם, לוחית, יצרן, דגם...</value></data>
+  <data name="LeadSelectionCoverageAll" xml:space="preserve"><value>כל סוגי הכיסוי</value></data>
+  <data name="LeadSelectionCoverageComprehensive" xml:space="preserve"><value>מקיף</value></data>
+  <data name="LeadSelectionCoverageThirdParty" xml:space="preserve"><value>צד ג'</value></data>
+  <data name="LeadSelectionCoverageMandatory" xml:space="preserve"><value>חובה</value></data>
+  <data name="LeadSelectionRefresh" xml:space="preserve"><value>רענן 🔄</value></data>
+  <data name="LeadSelectionPurchaseSelected" xml:space="preserve"><value>רכוש {0} לידים שנבחרו 🛒</value></data>
+  <data name="LeadSelectionLoading" xml:space="preserve"><value>טוען לידים פתוחים ממאגר הנתונים...</value></data>
+  <data name="LeadSelectionSelection" xml:space="preserve"><value>בחירה</value></data>
+  <data name="LeadSelectionCreatedAt" xml:space="preserve"><value>תאריך יצירה</value></data>
+  <data name="LeadSelectionPlate" xml:space="preserve"><value>לוחית רישוי</value></data>
+  <data name="LeadSelectionVehicle" xml:space="preserve"><value>רכב</value></data>
+  <data name="LeadSelectionDriver" xml:space="preserve"><value>נהג</value></data>
+  <data name="LeadSelectionAgeLicense" xml:space="preserve"><value>גיל וותק</value></data>
+  <data name="LeadSelectionCoverage" xml:space="preserve"><value>סוג כיסוי</value></data>
+  <data name="LeadSelectionPurchaseStatus" xml:space="preserve"><value>סטטוס רכישה</value></data>
+  <data name="LeadSelectionPurchasedByYou" xml:space="preserve"><value>✓ נרכש על ידך</value></data>
+  <data name="LeadSelectionOpenForPurchase" xml:space="preserve"><value>פתוח לרכישה</value></data>
+  <data name="LeadSelectionTotalFound" xml:space="preserve"><value>סה"כ {0} לידים נמצאו</value></data>
+  <data name="LeadSelectionAgentRequired" xml:space="preserve"><value>נא למלא את שם הסוכן הרוכש.</value></data>
+  <data name="LeadSelectionNoAvailableSelected" xml:space="preserve"><value>אין לידים זמינים לרכישה מתוך הבחירה.</value></data>
+  <data name="LeadSelectionPurchaseApproved" xml:space="preserve"><value>אישור רכישת לידים</value></data>
+  <data name="LeadSelectionPurchaseDetailsTitle" xml:space="preserve"><value>בדוק את הפרטים לפני המשך הרכישה</value></data>
+  <data name="LeadSelectionPurchaseSummary" xml:space="preserve"><value>אתה עומד לרכוש {0} לידים עבור {1}</value></data>
+  <data name="LeadSelectionPurchaseSummaryCompany" xml:space="preserve"><value> ({0})</value></data>
+  <data name="LeadSelectionModalPlate" xml:space="preserve"><value>לוחית</value></data>
+  <data name="LeadSelectionModalDriver" xml:space="preserve"><value>נהג</value></data>
+  <data name="LeadSelectionModalPhone" xml:space="preserve"><value>טלפון</value></data>
+  <data name="LeadSelectionModalVehicle" xml:space="preserve"><value>רכב</value></data>
+  <data name="LeadSelectionModalCoverage" xml:space="preserve"><value>כיסוי</value></data>
+  <data name="LeadSelectionModalCancel" xml:space="preserve"><value>ביטול</value></data>
+  <data name="LeadSelectionModalConfirm" xml:space="preserve"><value>אשר רכישה</value></data>
+  <data name="LeadSelectionYes" xml:space="preserve"><value>כן</value></data>
+  <data name="LeadSelectionNo" xml:space="preserve"><value>לא</value></data>
+  <data name="LeadSelectionUnknown" xml:space="preserve"><value>לא ידוע</value></data>
+  <data name="LeadSelectionPassengers" xml:space="preserve"><value>נוסעים</value></data>
+  <data name="LeadSelectionLoadAgentError" xml:space="preserve"><value>שגיאה בטעינת פרטי הסוכן.</value></data>
+  <data name="LeadSelectionPurchaseHelp" xml:space="preserve"><value>בדוק את הפרטים לפני המשך הרכישה</value></data>
+  <data name="LeadSelectionPurchaseCount" xml:space="preserve"><value>אתה עומד לרכוש {0} לידים עבור {1}</value></data>
+  <data name="LeadSelectionPurchaseCompanySuffix" xml:space="preserve"><value> ({0})</value></data>
+  <data name="LeadSelectionLoadingRequests" xml:space="preserve"><value>שגיאה בטעינת הנתונים: {0}</value></data>
+  <data name="LeadSelectionFilterError" xml:space="preserve"><value>שגיאה בסינון הלידים.</value></data>
+  <data name="LeadSelectionFilterUpdateError" xml:space="preserve"><value>שגיאה בעדכון הסינון.</value></data>
+  <data name="LeadSelectionPickError" xml:space="preserve"><value>שגיאה בבחירת ליד.</value></data>
+  <data name="LeadSelectionBulkPickError" xml:space="preserve"><value>שגיאה בבחירה קבוצתית של לידים.</value></data>
+  <data name="LeadSelectionOpenConfirmError" xml:space="preserve"><value>לא ניתן להציג אישור רכישה: {0}</value></data>
+  <data name="LeadSelectionCloseDialogError" xml:space="preserve"><value>שגיאה בסגירת חלון האישור.</value></data>
+  <data name="LeadSelectionConfirmDialogError" xml:space="preserve"><value>שגיאה באישור הרכישה: {0}</value></data>
+  <data name="LeadSelectionPurchaseError" xml:space="preserve"><value>שגיאת תקשורת: {0}</value></data>
+  <data name="LeadSelectionPurchaseSuccess" xml:space="preserve"><value>✓ {0} לידים נרכשו בהצלחה ונרשמו במסד הנתונים עבור {1} ({2})!</value></data>
+  <data name="LeadSelectionPurchaseFailed" xml:space="preserve"><value>שגיאה ברכישת הלידים: {0}</value></data>
+  <data name="LeadSelectionPurchaseNeedInfo" xml:space="preserve"><value>נא למלא את שם הסוכן הרוכש.</value></data>
+  <data name="LeadSelectionPurchaseNoIds" xml:space="preserve"><value>אין לידים זמינים לרכישה מתוך הבחירה.</value></data>
+  <data name="LeadSelectionLoadingSpinner" xml:space="preserve"><value>טוען לידים פתוחים ממאגר הנתונים...</value></data>
+  <data name="HomePageTitle" xml:space="preserve"><value>BitAi - ביטוח רכב Fluent UI</value></data>
+  <data name="HomeNavInsured" xml:space="preserve"><value>מבוטח</value></data>
+  <data name="HomeNavAgentBids" xml:space="preserve"><value>הגשת הצעות סוכנים</value></data>
+  <data name="HomeNavLeadSelection" xml:space="preserve"><value>בחירת לידים 🛒</value></data>
+  <data name="HomeNavAgentLogin" xml:space="preserve"><value>כניסת סוכנים 🔐</value></data>
+  <data name="HomeHeroTitle" xml:space="preserve"><value>השוואת ביטוח רכב בטכנולוגיית Fluent UI</value></data>
+  <data name="HomeHeroSubtitle" xml:space="preserve"><value>מערכת חכמה ומהירה להפקת הצעות מחיר מבוססת Blazor ועיצוב Microsoft Fluent.</value></data>
+  <data name="HomeStepVehicle" xml:space="preserve"><value>פרטי רכב</value></data>
+  <data name="HomeStepDrivers" xml:space="preserve"><value>פרטי נהגים</value></data>
+  <data name="HomeStepHistory" xml:space="preserve"><value>עבר 3 שנים</value></data>
+  <data name="HomeStepCoverage" xml:space="preserve"><value>כיסוי וקשר</value></data>
+  <data name="HomeVehicleStepTitle" xml:space="preserve"><value>שלב 1: פרטי הרכב המבוטח</value></data>
+  <data name="HomePlateLabel" xml:space="preserve"><value>הזן מספר רישוי (לוחית צהובה)</value></data>
+  <data name="HomeFetchVehicle" xml:space="preserve"><value>משוך פרטים ממאגר הרישוי 🔍</value></data>
+  <data name="HomeVehicleSummaryTitle" xml:space="preserve"><value>📋 נתוני רכב שאוחזרו</value></data>
+  <data name="HomeVehicleSummaryVerified" xml:space="preserve"><value>✓ פרטים מאומתים</value></data>
+  <data name="HomeVehicleManualTitle" xml:space="preserve"><value>פרטי רכב נוספים (הזנה ידנית במקרה שגיאה)</value></data>
+  <data name="HomeDriverStepTitle" xml:space="preserve"><value>שלב 2: פרופיל נהג</value></data>
+  <data name="HomeHistoryStepTitle" xml:space="preserve"><value>שלב 3: עבר ביטוחי ונהיגה ב-3 השנים האחרונות</value></data>
+  <data name="HomeCoverageStepTitle" xml:space="preserve"><value>שלב 4: סוג כיסוי ופרטי התקשרות</value></data>
+  <data name="HomeSubmitRequest" xml:space="preserve"><value>שלח בקשה ✓</value></data>
+  <data name="HomeBack" xml:space="preserve"><value>חזור אחורה</value></data>
+  <data name="HomeNext" xml:space="preserve"><value>המשך לשלב הבא</value></data>
+  <data name="HomeLiveBidsTitle" xml:space="preserve"><value>📈 הצעות מחיר מסוכנים בזמן אמת (Fluent UI)</value></data>
+  <data name="HomeListeningBids" xml:space="preserve"><value>מאזין להצעות...</value></data>
+  <data name="HomeRequestNumberLabel" xml:space="preserve"><value>מספר פנייה בשרת:</value></data>
+  <data name="HomeWaitingBidsTitle" xml:space="preserve"><value>ממתין להצעות ראשונות מסוכנים...</value></data>
+  <data name="HomeWaitingBidsSubtitle" xml:space="preserve"><value>סוכני הביטוח במאגר בוחנים כעת את מפרט הרכב וההיסטוריה שלך.</value></data>
+  <data name="HomeNewRequest" xml:space="preserve"><value>הגש בקשה חדשה 🔄</value></data>
+  <data name="HomeFooter" xml:space="preserve"><value>© 2026 BitAi Fluent Insurance. כל הזכויות שמורות.</value></data>
+</root>

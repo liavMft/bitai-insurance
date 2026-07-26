@@ -1,8 +1,10 @@
 @page "/insured"
+@using Microsoft.Extensions.Localization
 @inject IJSRuntime JS
+@inject IStringLocalizer<SharedResource> L
 
 
-<PageTitle>BitAi - ביטוח רכב Fluent UI</PageTitle>
+<PageTitle>@L["HomePageTitle"]</PageTitle>
 
 <!-- Header Navigation -->
 <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 shadow-sm mb-4">
@@ -17,16 +19,16 @@
         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
             <ul class="navbar-nav align-items-center gap-3">
                 <li class="nav-item">
-                    <a class="nav-link active fw-bold text-dark" aria-current="page" href="/insured">מבוטח</a>
+                    <a class="nav-link active fw-bold text-dark" aria-current="page" href="/insured">@L["HomeNavInsured"]</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-muted" href="/agent">הגשת הצעות סוכנים</a>
+                    <a class="nav-link text-muted" href="/agent">@L["HomeNavAgentBids"]</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-muted" href="/lead-selection">בחירת לידים 🛒</a>
+                    <a class="nav-link text-muted" href="/lead-selection">@L["HomeNavLeadSelection"]</a>
                 </li>
                 <li class="nav-item">
-                    <a class="btn btn-outline-primary btn-sm px-3 fw-bold" href="/login">כניסת סוכנים 🔐</a>
+                    <a class="btn btn-outline-primary btn-sm px-3 fw-bold" href="/login">@L["HomeNavAgentLogin"]</a>
                 </li>
             </ul>
         </div>
@@ -37,8 +39,8 @@
     
     <!-- Hero Header -->
     <div class="text-center mb-5">
-        <h1 class="hero-title mb-2" style="font-weight: 800; color: #0078d4; font-size: 34px;">השוואת ביטוח רכב בטכנולוגיית Fluent UI</h1>
-        <p class="text-muted fs-5 max-w-600 mx-auto">מערכת חכמה ומהירה להפקת הצעות מחיר מבוססת Blazor ועיצוב Microsoft Fluent.</p>
+        <h1 class="hero-title mb-2" style="font-weight: 800; color: #0078d4; font-size: 34px;">@L["HomeHeroTitle"]</h1>
+        <p class="text-muted fs-5 max-w-600 mx-auto">@L["HomeHeroSubtitle"]</p>
     </div>
 
     <div class="row justify-content-center">
@@ -55,19 +57,19 @@
                         
                         <div class="step-node active" id="step-node-1" data-step="1">
                             <div class="step-node-circle">1</div>
-                            <div class="step-node-label">פרטי רכב</div>
+                            <div class="step-node-label">@L["HomeStepVehicle"]</div>
                         </div>
                         <div class="step-node" id="step-node-2" data-step="2">
                             <div class="step-node-circle">2</div>
-                            <div class="step-node-label">פרטי נהגים</div>
+                            <div class="step-node-label">@L["HomeStepDrivers"]</div>
                         </div>
                         <div class="step-node" id="step-node-3" data-step="3">
                             <div class="step-node-circle">3</div>
-                            <div class="step-node-label">עבר 3 שנים</div>
+                            <div class="step-node-label">@L["HomeStepHistory"]</div>
                         </div>
                         <div class="step-node" id="step-node-4" data-step="4">
                             <div class="step-node-circle">4</div>
-                            <div class="step-node-label">כיסוי וקשר</div>
+                            <div class="step-node-label">@L["HomeStepCoverage"]</div>
                         </div>
                     </div>
                 </div>
@@ -77,10 +79,10 @@
                         
                         <!-- TAB 1: VEHICLE DETAILS -->
                         <div class="step-tab active" id="step-tab-1">
-                            <h3 class="fw-bold mb-4 fs-4 text-dark border-bottom pb-2">שלב 1: פרטי הרכב המבוטח</h3>
+                            <h3 class="fw-bold mb-4 fs-4 text-dark border-bottom pb-2">@L["HomeVehicleStepTitle"]</h3>
                             
                             <div class="mb-4">
-                                <label for="carPlateNumber" class="form-label d-block mb-2">הזן מספר רישוי (לוחית צהובה)</label>
+                                <label for="carPlateNumber" class="form-label d-block mb-2">@L["HomePlateLabel"]</label>
                                 <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
                                     <div class="il-plate-container">
                                         <div class="il-plate-flag">
@@ -91,7 +93,7 @@
                                     </div>
                                     <fluent-button id="fetchVehicleBtn" appearance="accent" style="height: 48px; font-weight: 600;">
                                         <span id="fetchSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
-                                        <span id="fetchBtnText">משוך פרטים ממאגר הרישוי 🔍</span>
+                                        <span id="fetchBtnText">@L["HomeFetchVehicle"]</span>
                                     </fluent-button>
                                 </div>
                                 <div class="alert alert-success d-none mt-2" id="plate-lookup-alert" role="alert"></div>
@@ -100,8 +102,8 @@
                             <!-- Real-time specs summary -->
                             <div id="vehicleSpecsSummary" class="specs-summary-card mb-4 d-none" style="background-color: #0078d4; color: white;">
                                 <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3" style="border-bottom-color: rgba(255,255,255,0.2) !important;">
-                                    <h5 class="fw-bold m-0 text-white">📋 נתוני רכב שאוחזרו</h5>
-                                    <span class="specs-badge-cyan" style="background-color: rgba(255,255,255,0.2); color: white;">✓ פרטים מאומתים</span>
+                                    <h5 class="fw-bold m-0 text-white">@L["HomeVehicleSummaryTitle"]</h5>
+                                    <span class="specs-badge-cyan" style="background-color: rgba(255,255,255,0.2); color: white;">@L["HomeVehicleSummaryVerified"]</span>
                                 </div>
                                 <div class="row align-items-center g-3">
                                     <div class="col-md-9">
@@ -135,7 +137,7 @@
                             <!-- Collapsible manual entry -->
                             <fluent-accordion class="mb-4">
                                 <fluent-accordion-item>
-                                    <span slot="heading" style="font-weight: 600; font-size: 14.5px;">פרטי רכב נוספים (הזנה ידנית במקרה שגיאה)</span>
+                                    <span slot="heading" style="font-weight: 600; font-size: 14.5px;">@L["HomeVehicleManualTitle"]</span>
                                     <div class="row g-3 py-3">
                                         <div class="col-md-6">
                                             <label class="form-label d-block mb-1">יצרן הרכב</label>
@@ -160,7 +162,7 @@
 
                         <!-- TAB 2: DRIVER DETAILS -->
                         <div class="step-tab" id="step-tab-2">
-                            <h3 class="fw-bold mb-4 fs-4 text-dark border-bottom pb-2">שלב 2: פרופיל נהג</h3>
+                            <h3 class="fw-bold mb-4 fs-4 text-dark border-bottom pb-2">@L["HomeDriverStepTitle"]</h3>
 
                             <div class="row g-3 mb-4">
                                 <div class="col-md-6">
@@ -194,7 +196,7 @@
 
                         <!-- TAB 3: 3-YEAR HISTORY -->
                         <div class="step-tab" id="step-tab-3">
-                            <h3 class="fw-bold mb-4 fs-4 text-dark border-bottom pb-2">שלב 3: עבר ביטוחי ונהיגה ב-3 השנים האחרונות</h3>
+                            <h3 class="fw-bold mb-4 fs-4 text-dark border-bottom pb-2">@L["HomeHistoryStepTitle"]</h3>
 
                             <div class="p-3.5 mb-4 rounded-3 border bg-light" style="background-color: #f8fafc !important;">
                                 <h5 class="fw-bold mb-3 text-primary fs-5 border-bottom pb-2">קצת מידע על 3 השנים האחרונות</h5>
@@ -247,7 +249,7 @@
 
                         <!-- TAB 4: COVERAGE & CONTACT -->
                         <div class="step-tab" id="step-tab-4">
-                            <h3 class="fw-bold mb-4 fs-4 text-dark border-bottom pb-2">שלב 4: סוג כיסוי ופרטי התקשרות</h3>
+                            <h3 class="fw-bold mb-4 fs-4 text-dark border-bottom pb-2">@L["HomeCoverageStepTitle"]</h3>
 
                             <label class="form-label d-block mb-3">בחר את סוג הכיסוי המבוקש <span class="text-danger">*</span></label>
                             <div class="row g-3 mb-4">
@@ -306,12 +308,12 @@
 
                 <!-- Footer actions -->
                 <div class="card-footer bg-light p-4 d-flex justify-content-between border-top">
-                    <fluent-button id="btn-step-prev" style="min-width: 100px;">חזור אחורה</fluent-button>
+                    <fluent-button id="btn-step-prev" style="min-width: 100px;">@L["HomeBack"]</fluent-button>
                     <div class="ms-auto d-flex gap-2">
-                        <fluent-button id="btn-step-next" appearance="accent" style="min-width: 120px;">המשך לשלב הבא</fluent-button>
+                        <fluent-button id="btn-step-next" appearance="accent" style="min-width: 120px;">@L["HomeNext"]</fluent-button>
                         <fluent-button id="submitBtn" appearance="accent" class="d-none" style="min-width: 120px;">
                             <span id="submitSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
-                            שלח בקשה ✓
+                            @L["HomeSubmitRequest"]
                         </fluent-button>
                     </div>
                 </div>
@@ -321,31 +323,31 @@
             <fluent-card class="d-none" id="bidsDashboardCard" style="display: block; width: 100%; border-radius: 16px; border: 1px solid #e2e8f0; overflow: hidden; background-color: white;">
                 <div class="card-header bg-dark text-white py-4 px-4">
                     <div class="d-flex justify-content-between align-items-center">
-                        <h4 class="fw-bold m-0 fs-5 text-white">📈 הצעות מחיר מסוכנים בזמן אמת (Fluent UI)</h4>
+                        <h4 class="fw-bold m-0 fs-5 text-white">@L["HomeLiveBidsTitle"]</h4>
                         <span class="badge bg-success py-2 px-3 fs-13" id="liveStatusBadge">
                             <span class="spinner-grow spinner-grow-sm me-1 text-light" style="width: 10px; height: 10px;" role="status"></span>
-                            מאזין להצעות...
+                            @L["HomeListeningBids"]
                         </span>
                     </div>
                 </div>
                 
                 <div class="p-4 p-md-5">
                     <div class="alert alert-info py-3 mb-4" role="alert">
-                        <strong>מספר פנייה בשרת: <span id="dash-request-id" class="text-indigo">0</span></strong> | בקשת הביטוח שלך מופצת כעת במאגר הסוכנים של BitAi. הצעות מחיר יופיעו להלן באופן אוטומטי.
+                        <strong>@L["HomeRequestNumberLabel"] <span id="dash-request-id" class="text-indigo">0</span></strong> | בקשת הביטוח שלך מופצת כעת במאגר הסוכנים של BitAi. הצעות מחיר יופיעו להלן באופן אוטומטי.
                     </div>
 
                     <!-- Live Bids List Container -->
                     <div class="d-flex flex-column gap-3" id="bidsListContainer">
                         <div class="text-center py-5 text-muted border border-dashed rounded-3">
                             <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status"></div>
-                            <h5 class="fw-bold">ממתין להצעות ראשונות מסוכנים...</h5>
-                            <p class="small m-0">סוכני הביטוח במאגר בוחנים כעת את מפרט הרכב וההיסטוריה שלך.</p>
+                            <h5 class="fw-bold">@L["HomeWaitingBidsTitle"]</h5>
+                            <p class="small m-0">@L["HomeWaitingBidsSubtitle"]</p>
                         </div>
                     </div>
                 </div>
                 
                 <div class="card-footer bg-light p-4 text-center border-top">
-                    <fluent-button appearance="accent" onclick="location.reload();" style="min-width: 150px;">הגש בקשה חדשה 🔄</fluent-button>
+                    <fluent-button appearance="accent" onclick="location.reload();" style="min-width: 150px;">@L["HomeNewRequest"]</fluent-button>
                 </div>
             </fluent-card>
 
@@ -356,7 +358,7 @@
 <!-- Footer -->
 <footer class="bg-white py-4 text-center border-top mt-5">
     <div class="container">
-        <span class="text-muted">© 2026 BitAi Fluent Insurance. כל הזכויות שמורות.</span>
+        <span class="text-muted">@L["HomeFooter"]</span>
     </div>
 </footer>
 

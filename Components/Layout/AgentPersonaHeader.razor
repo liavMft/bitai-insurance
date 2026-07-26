@@ -2,6 +2,7 @@
 @using BitAi.Insurance.Web.Services
 @using Microsoft.FluentUI.AspNetCore.Components
 @using System.Net.Http.Json
+@inject IStringLocalizer<SharedResource> L
 @inject AgentStateService AgentState
 @inject HttpClient Http
 @inject NavigationManager Nav
@@ -11,23 +12,23 @@
     <div class="d-flex align-items-center gap-3">
         <FluentPersona Name="@AgentState.CurrentAgent.FullName"
                        Status="PresenceStatus.Available"
-                       StatusTitle="מחובר כעת"
+                       StatusTitle="@L["HeaderActiveNow"]"
                        SecondaryText="@AgentState.CurrentAgent.AgentCompany"
                        AvatarSize="PersonaAvatarSize.Size72"
                        style="font-size: 1.2rem; font-weight: 700;">
         </FluentPersona>
-        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 fs-6 rounded-pill fw-bold">סוכן פעיל ✓</span>
+        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 fs-6 rounded-pill fw-bold">@L["HeaderActiveAgent"]</span>
     </div>
 
     <div class="d-flex gap-2 align-items-center">
         <button class="btn btn-sm btn-outline-secondary px-3 fw-bold" @onclick="OpenLoginLogsModal">
-            יומן התחברויות 📋
+            @L["HeaderLoginLogs"]
         </button>
         <button class="btn btn-sm btn-primary px-3 fw-bold" @onclick="OpenSwitchAgentModal">
-            החלף סוכן 👤
+            @L["HeaderSwitchAgent"]
         </button>
         <button class="btn btn-sm btn-outline-danger px-3 fw-bold" @onclick="LogoutAgent">
-            התנתק 🚪
+            @L["HeaderLogout"]
         </button>
     </div>
 </div>
@@ -39,17 +40,17 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
                 <div class="modal-header bg-light border-bottom">
-                    <h5 class="modal-header-title fw-bold m-0 text-dark">🔐 התחברות והחלפת סוכן</h5>
+                    <h5 class="modal-header-title fw-bold m-0 text-dark">@L["HeaderSwitchTitle"]</h5>
                     <button type="button" class="btn-close" @onclick="() => showSwitchModal = false"></button>
                 </div>
                 <div class="modal-body p-4">
                     <form @onsubmit="HandleLoginAsync">
                         <div class="mb-3">
-                            <label class="form-label fw-bold small">שם משתמש</label>
+                            <label class="form-label fw-bold small">@L["HeaderUsernameLabel"]</label>
                             <input type="text" class="form-control" @bind="loginUsername" placeholder="israel" required />
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-bold small">סיסמה</label>
+                            <label class="form-label fw-bold small">@L["HeaderPasswordLabel"]</label>
                             <input type="password" class="form-control" @bind="loginPassword" placeholder="123456" required />
                         </div>
 
@@ -63,12 +64,12 @@
                             {
                                 <span class="spinner-border spinner-border-sm me-2" role="status"></span>
                             }
-                            התחבר למערכת 🔑
+                            @L["HeaderLoginButton"]
                         </button>
                     </form>
 
                     <div class="border-top pt-3">
-                        <div class="fw-bold small text-muted mb-2">או בחר מהסוכנים הרשומים במערכת:</div>
+                        <div class="fw-bold small text-muted mb-2">@L["HeaderAgentsPrompt"]</div>
                         <div class="list-group">
                             @foreach (var agent in availableAgents)
                             {
@@ -78,7 +79,7 @@
                                         <strong>@agent.FullName</strong>
                                         <div class="small text-muted">@agent.AgentCompany | @agent.Username</div>
                                     </div>
-                                    <span class="badge bg-primary rounded-pill">בחר ➔</span>
+                                    <span class="badge bg-primary rounded-pill">@L["HeaderChoose"]</span>
                                 </button>
                             }
                         </div>
@@ -96,7 +97,7 @@
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
                 <div class="modal-header bg-light border-bottom">
-                    <h5 class="modal-header-title fw-bold m-0 text-dark">📋 יומן התחברויות סוכנים (PostgreSQL Database Log)</h5>
+                    <h5 class="modal-header-title fw-bold m-0 text-dark">@L["HeaderLogsTitle"]</h5>
                     <button type="button" class="btn-close" @onclick="() => showLogsModal = false"></button>
                 </div>
                 <div class="modal-body p-4" style="max-height: 70vh; overflow-y: auto;">
@@ -104,23 +105,23 @@
                     {
                         <div class="text-center py-4 text-muted">
                             <span class="spinner-border spinner-border-sm me-2" role="status"></span>
-                            טוען נתוני התחברות...
+                            @L["HeaderLoadingLogs"]
                         </div>
                     }
                     else if (!loginLogs.Any())
                     {
-                        <div class="text-center py-4 text-muted">אין רישומי התחברות במערכת.</div>
+                        <div class="text-center py-4 text-muted">@L["HeaderNoLogs"]</div>
                     }
                     else
                     {
                         <table class="table table-hover align-middle small mb-0">
                             <thead class="table-light">
                                 <tr>
-                                    <th>זמן התחברות</th>
-                                    <th>סוכן / משתמש</th>
-                                    <th>חברה / סוכנות</th>
-                                    <th>כתובת IP</th>
-                                    <th>סטטוס</th>
+                                    <th>@L["HeaderLoginTime"]</th>
+                                    <th>@L["HeaderAgentUser"]</th>
+                                    <th>@L["HeaderCompany"]</th>
+                                    <th>@L["HeaderIPAddress"]</th>
+                                    <th>@L["HeaderStatus"]</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -134,11 +135,11 @@
                                         <td>
                                             @if (log.Success)
                                             {
-                                                <span class="badge bg-success">הצלחה ✓</span>
+                                                <span class="badge bg-success">@L["HeaderSuccess"]</span>
                                             }
                                             else
                                             {
-                                                <span class="badge bg-danger">נכשל ✗</span>
+                                                <span class="badge bg-danger">@L["HeaderFailed"]</span>
                                             }
                                         </td>
                                     </tr>
@@ -207,7 +208,7 @@
     {
         if (string.IsNullOrWhiteSpace(loginUsername) || string.IsNullOrWhiteSpace(loginPassword))
         {
-            loginError = "נא למלא שם משתמש וסיסמה.";
+            loginError = L["HeaderMissingLogin"];
             return;
         }
 
@@ -235,12 +236,12 @@
             }
             else
             {
-                loginError = result?.Message ?? "שם משתמש או סיסמה שגויים.";
+                loginError = result?.Message ?? L["HeaderInvalidLogin"];
             }
         }
         catch (Exception ex)
         {
-            loginError = $"שגיאת התחברות: {ex.Message}";
+            loginError = L["HeaderLoginCommunication", ex.Message];
         }
         finally
         {

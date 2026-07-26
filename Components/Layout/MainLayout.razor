@@ -2,6 +2,7 @@
 @using BitAi.Insurance.Web.Services
 @inject AgentStateService AgentState
 @inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> L
 @implements IDisposable
 
 @if (IsBareLayout)
@@ -21,7 +22,7 @@ else
         }
         else
         {
-            <div class="sidebar-rail" @onclick="ToggleNavigation" title="הצג תפריט">
+            <div class="sidebar-rail" @onclick="ToggleNavigation" title="@L["MainLayoutShowMenu"]">
                 <span class="sidebar-rail-icon">☰</span>
             </div>
         }
