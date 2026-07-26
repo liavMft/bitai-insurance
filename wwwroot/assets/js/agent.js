@@ -1,3 +1,12 @@
+window.setAgentFormIdentity = function(name, company) {
+    if (name) {
+        $("#bid-agent-name").val(name);
+        const el = document.getElementById("bid-agent-name");
+        if (el) el.value = name;
+    }
+    if (company) $("#bid-company").val(company);
+};
+
 window.initAgent = function() {
     "use strict";
 
@@ -109,7 +118,14 @@ window.initAgent = function() {
         $("#det-driver-phone").text(selectedRequest.driverPhone);
         $("#det-driver-age").text(selectedRequest.driverAge || "לא ידוע");
         $("#det-driver-license").text(selectedRequest.licenseYears || "לא ידוע");
-        $("#det-driver-claims").text(selectedRequest.claimsLast3Years !== null ? selectedRequest.claimsLast3Years : "0");
+
+        const isContinuous = selectedRequest.continuousInsuranceLast3Years === true ? "כן (רצוף)" : (selectedRequest.continuousInsuranceLast3Years === false ? "לא" : "לא צוין");
+        const hasClaimsStr = selectedRequest.hasClaimsLast3Years === true ? "כן" : (selectedRequest.hasClaimsLast3Years === false ? "ללא תביעות" : "ללא תביעות");
+        
+        $("#det-continuous-insurance").text(isContinuous);
+        $("#det-has-claims").text(hasClaimsStr);
+        $("#det-revocations").text(selectedRequest.licenseRevocationsLast3Years || "0");
+        $("#det-injury-accidents").text(selectedRequest.bodilyInjuryAccidentsLast3Years || "0");
         
         if (selectedRequest.notes) {
             $("#det-notes-wrapper").show();
@@ -162,12 +178,18 @@ window.initAgent = function() {
         const requestId = parseInt($("#bid-request-id").val());
         const companyName = $("#bid-company").val();
         const agentName = $("#bid-agent-name").val().trim();
-        const premium = parseFloat($("#bid-premium").val());
+        
+        const compVal = parseFloat($("#bid-comprehensive-premium").val());
+        const mandVal = parseFloat($("#bid-mandatory-premium").val());
+        const comprehensivePremium = isNaN(compVal) ? 0 : compVal;
+        const mandatoryPremium = isNaN(mandVal) ? 0 : mandVal;
+        const annualPremium = comprehensivePremium + mandatoryPremium;
+        
         const deductible = parseFloat($("#bid-deductible").val());
         const summary = $("#bid-summary").val().trim();
 
-        if (!requestId || !companyName || !agentName || isNaN(premium) || isNaN(deductible)) {
-            alert("נא למלא את כל שדות החובה.");
+        if (!requestId || !companyName || !agentName || isNaN(deductible) || annualPremium <= 0) {
+            alert("נא למלא את שדות החובה ולציין לפחות מחיר מקיף/צד ג' או חובה.");
             return;
         }
 
@@ -175,7 +197,9 @@ window.initAgent = function() {
             requestId: requestId,
             companyName: companyName,
             agentName: agentName,
-            annualPremium: premium,
+            comprehensivePremium: comprehensivePremium,
+            mandatoryPremium: mandatoryPremium,
+            annualPremium: annualPremium,
             deductible: deductible,
             policySummary: summary || null
         };

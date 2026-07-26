@@ -1,5 +1,4 @@
 @page "/insured"
-@rendermode InteractiveServer
 @inject IJSRuntime JS
 
 
@@ -18,10 +17,16 @@
         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
             <ul class="navbar-nav align-items-center gap-3">
                 <li class="nav-item">
-                    <a class="nav-link active fw-bold text-dark" aria-current="page" href="/">מבוטח</a>
+                    <a class="nav-link active fw-bold text-dark" aria-current="page" href="/insured">מבוטח</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-muted" href="/agent">פורטל סוכנים</a>
+                    <a class="nav-link text-muted" href="/agent">הגשת הצעות סוכנים</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-muted" href="/lead-selection">בחירת לידים 🛒</a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-outline-primary btn-sm px-3 fw-bold" href="/login">כניסת סוכנים 🔐</a>
                 </li>
             </ul>
         </div>
@@ -58,6 +63,10 @@
                         </div>
                         <div class="step-node" id="step-node-3" data-step="3">
                             <div class="step-node-circle">3</div>
+                            <div class="step-node-label">עבר 3 שנים</div>
+                        </div>
+                        <div class="step-node" id="step-node-4" data-step="4">
+                            <div class="step-node-circle">4</div>
                             <div class="step-node-label">כיסוי וקשר</div>
                         </div>
                     </div>
@@ -151,7 +160,7 @@
 
                         <!-- TAB 2: DRIVER DETAILS -->
                         <div class="step-tab" id="step-tab-2">
-                            <h3 class="fw-bold mb-4 fs-4 text-dark border-bottom pb-2">שלב 2: פרופיל נהגים והיסטוריה</h3>
+                            <h3 class="fw-bold mb-4 fs-4 text-dark border-bottom pb-2">שלב 2: פרופיל נהג</h3>
 
                             <div class="row g-3 mb-4">
                                 <div class="col-md-6">
@@ -165,17 +174,13 @@
                             </div>
 
                             <div class="row g-3 mb-4">
-                                <div class="col-md-4">
+                                <div class="col-md-6">
                                     <label class="form-label d-block mb-1">גיל הנהג העיקרי <span class="text-danger">*</span></label>
                                     <fluent-number-field id="driverAge" value="35" required style="width: 100%;"></fluent-number-field>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-6">
                                     <label class="form-label d-block mb-1">ותק רישיון נהיגה (שנים) <span class="text-danger">*</span></label>
                                     <fluent-number-field id="licenseYears" value="10" required style="width: 100%;"></fluent-number-field>
-                                </div>
-                                <div class="col-md-4">
-                                    <label class="form-label d-block mb-1">כמות תביעות (3 שנים אחרונות)</label>
-                                    <fluent-number-field id="claimsLast3Years" value="0" min="0" style="width: 100%;"></fluent-number-field>
                                 </div>
                             </div>
 
@@ -187,9 +192,62 @@
                             </div>
                         </div>
 
-                        <!-- TAB 3: COVERAGE & CONTACT -->
+                        <!-- TAB 3: 3-YEAR HISTORY -->
                         <div class="step-tab" id="step-tab-3">
-                            <h3 class="fw-bold mb-4 fs-4 text-dark border-bottom pb-2">שלב 3: סוג כיסוי ופרטי התקשרות</h3>
+                            <h3 class="fw-bold mb-4 fs-4 text-dark border-bottom pb-2">שלב 3: עבר ביטוחי ונהיגה ב-3 השנים האחרונות</h3>
+
+                            <div class="p-3.5 mb-4 rounded-3 border bg-light" style="background-color: #f8fafc !important;">
+                                <h5 class="fw-bold mb-3 text-primary fs-5 border-bottom pb-2">קצת מידע על 3 השנים האחרונות</h5>
+                                
+                                <div class="row g-3">
+                                    <!-- Field 1: Continuous Insurance -->
+                                    <div class="col-md-6 mb-2">
+                                        <label class="form-label d-block mb-2">האם היה לך ביטוח מקיף או צד ג׳ ברצף ב-3 השנים האחרונות?</label>
+                                        <div class="option-pill-group" data-target="#continuousInsurance">
+                                            <div class="option-pill-btn active" data-val="true">כן</div>
+                                            <div class="option-pill-btn" data-val="false">לא</div>
+                                        </div>
+                                        <input type="hidden" id="continuousInsurance" value="true">
+                                    </div>
+
+                                    <!-- Field 2: Claims in 3 years -->
+                                    <div class="col-md-6 mb-2">
+                                        <label class="form-label d-block mb-2">האם היו תביעות ב-3 שנים האחרונות?</label>
+                                        <div class="option-pill-group" data-target="#hasClaims">
+                                            <div class="option-pill-btn" data-val="true">כן</div>
+                                            <div class="option-pill-btn active" data-val="false">לא</div>
+                                        </div>
+                                        <input type="hidden" id="hasClaims" value="false">
+                                    </div>
+
+                                    <!-- Field 3: License Revocations -->
+                                    <div class="col-md-6 mb-2">
+                                        <label class="form-label d-block mb-2">מס׳ שלילות הרישיון שהיו לכל הנהגים הצפויים לנהוג ברכב ב-3 השנים האחרונות</label>
+                                        <div class="option-pill-group" data-target="#licenseRevocations">
+                                            <div class="option-pill-btn active" data-val="0">0</div>
+                                            <div class="option-pill-btn" data-val="1">1</div>
+                                            <div class="option-pill-btn" data-val="+2">+2</div>
+                                        </div>
+                                        <input type="hidden" id="licenseRevocations" value="0">
+                                    </div>
+
+                                    <!-- Field 4: Bodily Injury Accidents -->
+                                    <div class="col-md-6 mb-2">
+                                        <label class="form-label d-block mb-2">מס׳ תאונות עם נזקי גוף לכל הנהגים הצפויים לנהוג ברכב ב-3 השנים האחרונות</label>
+                                        <div class="option-pill-group" data-target="#bodilyInjuryAccidents">
+                                            <div class="option-pill-btn active" data-val="0">0</div>
+                                            <div class="option-pill-btn" data-val="1">1</div>
+                                            <div class="option-pill-btn" data-val="+2">+2</div>
+                                        </div>
+                                        <input type="hidden" id="bodilyInjuryAccidents" value="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 4: COVERAGE & CONTACT -->
+                        <div class="step-tab" id="step-tab-4">
+                            <h3 class="fw-bold mb-4 fs-4 text-dark border-bottom pb-2">שלב 4: סוג כיסוי ופרטי התקשרות</h3>
 
                             <label class="form-label d-block mb-3">בחר את סוג הכיסוי המבוקש <span class="text-danger">*</span></label>
                             <div class="row g-3 mb-4">

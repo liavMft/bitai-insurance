@@ -5,7 +5,7 @@ window.initWizard = function() {
     // State Variables
     // ==========================================
     let currentStep = 1;
-    const totalSteps = 3;
+    const totalSteps = 4;
     let selectedCoverage = "מקיף";
     let isVehicleFetched = false;
 
@@ -19,6 +19,19 @@ window.initWizard = function() {
         $(this).addClass("selected");
         selectedCoverage = $(this).attr("data-value");
         $("#coverageType").val(selectedCoverage);
+    });
+
+    // Option Pill Buttons Selector
+    $(document).on("click", ".option-pill-btn", function() {
+        const $group = $(this).closest(".option-pill-group");
+        $group.find(".option-pill-btn").removeClass("active");
+        $(this).addClass("active");
+
+        const targetSelector = $group.attr("data-target");
+        const val = $(this).attr("data-val");
+        if (targetSelector) {
+            $(targetSelector).val(val);
+        }
     });
 
     // ==========================================
@@ -291,7 +304,12 @@ window.initWizard = function() {
         const email = String($("#driverEmail").val() || "").trim();
         const age = toInt($("#driverAge").val());
         const licenseYears = toInt($("#licenseYears").val());
-        const claims = toInt($("#claimsLast3Years").val());
+        const claims = toInt($("#claimsLast3Years").val()) || 0;
+
+        const continuousInsurance = $("#continuousInsurance").val() === "true";
+        const hasClaims = $("#hasClaims").val() === "true";
+        const licenseRevocations = String($("#licenseRevocations").val() || "0").trim();
+        const bodilyInjuryAccidents = String($("#bodilyInjuryAccidents").val() || "0").trim();
 
         const deductible = toDecimal($("#preferredDeductible").val());
         const notes = String($("#notes").val() || "").trim();
@@ -317,6 +335,10 @@ window.initWizard = function() {
             driverAge: age,
             licenseYears: licenseYears,
             claimsLast3Years: claims,
+            continuousInsuranceLast3Years: continuousInsurance,
+            hasClaimsLast3Years: hasClaims,
+            licenseRevocationsLast3Years: licenseRevocations,
+            bodilyInjuryAccidentsLast3Years: bodilyInjuryAccidents,
             coverageType: selectedCoverage,
             glassCoverage: glass,
             roadsideAssistance: roadside,
@@ -399,6 +421,8 @@ window.initWizard = function() {
             const monthlyFormatted = bid.monthlyPayment.toFixed(2);
             const annualFormatted = bid.annualPremium.toFixed(2);
             const deductibleFormatted = bid.deductible.toFixed(2);
+            const compFormatted = (bid.comprehensivePremium || 0).toFixed(2);
+            const mandFormatted = (bid.mandatoryPremium || 0).toFixed(2);
             const policySummary = bid.policySummary || "פוליסה תקנית מורחבת (כולל שמשות וגרירה)";
             
             const card = `
@@ -409,14 +433,18 @@ window.initWizard = function() {
                             <span class="text-muted small">הצעה מאת: ${bid.agentName}</span>
                         </div>
                         <div class="col-md-6 border-md-left">
-                            <h6 class="fw-bold text-dark border-bottom pb-2">📋 פירוט כיסוי והטבות</h6>
-                            <p class="small text-muted mb-2">${policySummary}</p>
-                            <div class="small text-muted">השתתפות עצמית: <strong class="text-dark">${deductibleFormatted} ₪</strong></div>
+                            <h6 class="fw-bold text-dark border-bottom pb-2">📋 פירוט כיסוי ומחירים בנפרד</h6>
+                            <div class="row g-2 mb-2 small">
+                                <div class="col-6"><span class="text-muted">מקיף / צד ג':</span> <strong class="text-primary">${compFormatted} ₪</strong></div>
+                                <div class="col-6"><span class="text-muted">ביטוח חובה:</span> <strong class="text-primary">${mandFormatted} ₪</strong></div>
+                                <div class="col-12"><span class="text-muted">השתתפות עצמית:</span> <strong class="text-dark">${deductibleFormatted} ₪</strong></div>
+                            </div>
+                            <p class="small text-muted mb-0 border-top pt-2"><em>${policySummary}</em></p>
                         </div>
                         <div class="col-md-3 text-center">
-                            <div class="text-muted small">מחיר לחודש</div>
+                            <div class="text-muted small">מחיר כולל לחודש</div>
                             <div class="fs-3 fw-extrabold text-success mb-1">${monthlyFormatted} ₪</div>
-                            <div class="text-muted small mb-2">שנתי: ${annualFormatted} ₪</div>
+                            <div class="text-muted small mb-2">סה"כ שנתי: ${annualFormatted} ₪</div>
                             <button class="btn btn-sm btn-success px-4 py-2 w-100 fw-bold" onclick="alert('בחירתך נשלחה בהצלחה! סוכן ביטוח מטעם ${bid.companyName} ייצור קשר טלפוני מיידי.');">בחר הצעה זו 📞</button>
                         </div>
                     </div>

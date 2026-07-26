@@ -401,9 +401,215 @@ body {
     margin: 0 auto 20px auto;
 }
 
+/* Segment / Option Pill Selector */
+.option-pill-group {
+    display: flex;
+    gap: 8px;
+    background-color: #f1f5f9;
+    padding: 6px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.option-pill-btn {
+    flex: 1;
+    text-align: center;
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: 14.5px;
+    border-radius: 8px;
+    cursor: pointer;
+    background: transparent;
+    color: #475569;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+    user-select: none;
+}
+
+.option-pill-btn:hover {
+    color: #0f172a;
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+.option-pill-btn.active {
+    background-color: #ffffff;
+    color: #0078d4;
+    border-color: #cbd5e1;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
 /* App Footer styles */
 footer {
     background-color: var(--bg-card);
     border-top: 1px solid var(--border-color);
     color: var(--text-muted);
 }
+
+/* Agent Header & Persona Logo Enhancements */
+.agent-header-strip {
+    min-height: 80px;
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.agent-header-strip fluent-persona {
+    font-size: 1.25rem;
+    font-weight: 700;
+    --avatar-size: 72px;
+}
+
+.agent-header-strip fluent-persona::part(avatar),
+.agent-header-strip fluent-avatar {
+    width: 72px !important;
+    height: 72px !important;
+    min-width: 72px !important;
+    min-height: 72px !important;
+    font-size: 2rem !important;
+    box-shadow: 0 4px 12px rgba(0, 120, 212, 0.2);
+    border-radius: 50%;
+}
+
+/* =============================================
+   EXECUTIVE BUSINESS LOGIN PORTAL
+   ============================================= */
+.login-wrapper {
+    min-height: 82vh;
+    background: radial-gradient(circle at top right, #0f172a 0%, #1e293b 50%, #090d16 100%);
+    position: relative;
+    overflow: hidden;
+    margin: -1.5rem -1.5rem 0 -1.5rem;
+    padding: 2rem;
+}
+
+.login-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(0, 120, 212, 0.25) 0%, rgba(0, 120, 212, 0) 70%);
+    pointer-events: none;
+}
+
+.login-container {
+    max-width: 480px;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35) !important;
+    z-index: 2;
+}
+
+.login-header {
+    background: linear-gradient(135deg, #0b192c 0%, #0078d4 100%);
+    position: relative;
+    border-bottom: 3px solid #50e6ff;
+}
+
+.bitai-logo-wrapper {
+    width: 72px;
+    height: 72px;
+    position: relative;
+}
+
+.bitai-logo-icon {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, #0078d4 0%, #50e6ff 100%);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 2.2rem;
+    box-shadow: 0 8px 20px rgba(0, 120, 212, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    transform: rotate(-3deg);
+    transition: transform 0.3s ease;
+}
+
+.bitai-logo-icon:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.login-subtitle {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+}
+
+.custom-input-group .input-group-text {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+    color: #64748b;
+    padding-left: 14px;
+    padding-right: 14px;
+}
+
+.custom-input-group .form-control {
+    border-color: #cbd5e1;
+    font-size: 0.95rem;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.custom-input-group .form-control:focus {
+    border-color: #0078d4;
+    box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.15);
+}
+
+.btn-login-submit {
+    background: linear-gradient(135deg, #0078d4 0%, #005a9e 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    transition: all 0.2s ease;
+}
+
+.btn-login-submit:hover:not(:disabled) {
+    background: linear-gradient(135deg, #106ebe 0%, #004578 100%);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 120, 212, 0.3) !important;
+}
+
+.quick-agent-card {
+    background: #f8fafc;
+    transition: all 0.2s ease;
+    border-color: #e2e8f0 !important;
+    cursor: pointer;
+}
+
+.quick-agent-card:hover:not(:disabled) {
+    background: #ffffff;
+    border-color: #0078d4 !important;
+    box-shadow: 0 4px 12px rgba(0, 120, 212, 0.12);
+    transform: translateY(-2px);
+}
+
+.avatar-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.bg-purple {
+    background-color: #8b5cf6 !important;
+}
+
+.extra-small {
+    font-size: 0.72rem;
+}
+
+

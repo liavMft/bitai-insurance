@@ -1,19 +1,100 @@
 @inherits LayoutComponentBase
+@using BitAi.Insurance.Web.Services
+@inject AgentStateService AgentState
+@inject NavigationManager Nav
+@implements IDisposable
 
-<div class="page">
-    <div class="sidebar">
-        <NavMenu />
-    </div>
-
-    <main>
-        <article class="content px-4 py-4">
-            @Body
-        </article>
+@if (IsBareLayout)
+{
+    <main class="w-100 p-0 m-0 min-vh-100">
+        @Body
     </main>
-</div>
+}
+else
+{
+    <div class="page">
+        @if (IsNavigationVisible)
+        {
+            <div class="sidebar">
+                <NavMenu OnNavigate="HideNavigation" />
+            </div>
+        }
+        else
+        {
+            <div class="sidebar-rail" @onclick="ToggleNavigation" title="הצג תפריט">
+                <span class="sidebar-rail-icon">☰</span>
+            </div>
+        }
+
+        <main>
+            <AgentPersonaHeader />
+            <article class="content px-4 py-4">
+                @Body
+            </article>
+        </main>
+    </div>
+}
+
+<FluentDialogProvider />
+<FluentToastProvider Timeout="7000" MaxToastCount="6" RemoveToastsOnNavigation="true" />
 
 <div id="blazor-error-ui">
     An unhandled error has occurred.
     <a href="" class="reload">Reload</a>
     <a class="dismiss">🗙</a>
 </div>
+
+@code {
+    private bool IsLoginPage => Nav.Uri.EndsWith("/login", StringComparison.OrdinalIgnoreCase) || 
+                                Nav.Uri.EndsWith("/agent-login", StringComparison.OrdinalIgnoreCase) ||
+                                Nav.Uri.EndsWith("/", StringComparison.OrdinalIgnoreCase);
+
+    private bool IsInsuredPage => Nav.Uri.Contains("/insured", StringComparison.OrdinalIgnoreCase);
+
+    private bool IsBareLayout => IsLoginPage;
+    private bool IsNavigationVisible { get; set; } = true;
+
+    protected override void OnInitialized()
+    {
+        AgentState.OnChange += OnStateChanged;
+        Nav.LocationChanged += OnLocationChanged;
+    }
+
+    public void Dispose()
+    {
+        AgentState.OnChange -= OnStateChanged;
+        Nav.LocationChanged -= OnLocationChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !AgentState.IsLoggedIn && !IsLoginPage && !IsInsuredPage)
+        {
+            Nav.NavigateTo("/login", replace: true);
+        }
+    }
+
+    private void OnStateChanged()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void HideNavigation()
+    {
+        IsNavigationVisible = false;
+        StateHasChanged();
+    }
+
+    private void ToggleNavigation()
+    {
+        IsNavigationVisible = !IsNavigationVisible;
+        StateHasChanged();
+    }
+}
+
+

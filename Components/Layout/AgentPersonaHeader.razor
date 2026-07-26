@@ -1,0 +1,262 @@
+@using BitAi.Insurance.Web.Models
+@using BitAi.Insurance.Web.Services
+@using Microsoft.FluentUI.AspNetCore.Components
+@using System.Net.Http.Json
+@inject AgentStateService AgentState
+@inject HttpClient Http
+@inject NavigationManager Nav
+@implements IDisposable
+
+<div class="agent-header-strip bg-secondary bg-opacity-25 border-bottom px-4 py-3 d-flex justify-content-between align-items-center shadow-sm">
+    <div class="d-flex align-items-center gap-3">
+        <FluentPersona Name="@AgentState.CurrentAgent.FullName"
+                       Status="PresenceStatus.Available"
+                       StatusTitle="מחובר כעת"
+                       SecondaryText="@AgentState.CurrentAgent.AgentCompany"
+                       AvatarSize="PersonaAvatarSize.Size72"
+                       style="font-size: 1.2rem; font-weight: 700;">
+        </FluentPersona>
+        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 fs-6 rounded-pill fw-bold">סוכן פעיל ✓</span>
+    </div>
+
+    <div class="d-flex gap-2 align-items-center">
+        <button class="btn btn-sm btn-outline-secondary px-3 fw-bold" @onclick="OpenLoginLogsModal">
+            יומן התחברויות 📋
+        </button>
+        <button class="btn btn-sm btn-primary px-3 fw-bold" @onclick="OpenSwitchAgentModal">
+            החלף סוכן 👤
+        </button>
+        <button class="btn btn-sm btn-outline-danger px-3 fw-bold" @onclick="LogoutAgent">
+            התנתק 🚪
+        </button>
+    </div>
+</div>
+
+<!-- Login / Switch Agent Modal -->
+@if (showSwitchModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
+                <div class="modal-header bg-light border-bottom">
+                    <h5 class="modal-header-title fw-bold m-0 text-dark">🔐 התחברות והחלפת סוכן</h5>
+                    <button type="button" class="btn-close" @onclick="() => showSwitchModal = false"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form @onsubmit="HandleLoginAsync">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">שם משתמש</label>
+                            <input type="text" class="form-control" @bind="loginUsername" placeholder="israel" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">סיסמה</label>
+                            <input type="password" class="form-control" @bind="loginPassword" placeholder="123456" required />
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(loginError))
+                        {
+                            <div class="alert alert-danger py-2 small mb-3">@loginError</div>
+                        }
+
+                        <button type="submit" class="btn btn-primary w-100 fw-bold mb-3" disabled="@isSubmittingLogin">
+                            @if (isSubmittingLogin)
+                            {
+                                <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                            }
+                            התחבר למערכת 🔑
+                        </button>
+                    </form>
+
+                    <div class="border-top pt-3">
+                        <div class="fw-bold small text-muted mb-2">או בחר מהסוכנים הרשומים במערכת:</div>
+                        <div class="list-group">
+                            @foreach (var agent in availableAgents)
+                            {
+                                <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-2"
+                                        @onclick="() => SelectAgentDirectly(agent)">
+                                    <div>
+                                        <strong>@agent.FullName</strong>
+                                        <div class="small text-muted">@agent.AgentCompany | @agent.Username</div>
+                                    </div>
+                                    <span class="badge bg-primary rounded-pill">בחר ➔</span>
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Login Logs Modal -->
+@if (showLogsModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
+                <div class="modal-header bg-light border-bottom">
+                    <h5 class="modal-header-title fw-bold m-0 text-dark">📋 יומן התחברויות סוכנים (PostgreSQL Database Log)</h5>
+                    <button type="button" class="btn-close" @onclick="() => showLogsModal = false"></button>
+                </div>
+                <div class="modal-body p-4" style="max-height: 70vh; overflow-y: auto;">
+                    @if (isLoadingLogs)
+                    {
+                        <div class="text-center py-4 text-muted">
+                            <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                            טוען נתוני התחברות...
+                        </div>
+                    }
+                    else if (!loginLogs.Any())
+                    {
+                        <div class="text-center py-4 text-muted">אין רישומי התחברות במערכת.</div>
+                    }
+                    else
+                    {
+                        <table class="table table-hover align-middle small mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>זמן התחברות</th>
+                                    <th>סוכן / משתמש</th>
+                                    <th>חברה / סוכנות</th>
+                                    <th>כתובת IP</th>
+                                    <th>סטטוס</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var log in loginLogs)
+                                {
+                                    <tr>
+                                        <td>@log.LoginTime.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                                        <td><strong>@log.AgentName</strong> (@log.Username)</td>
+                                        <td>@log.AgentCompany</td>
+                                        <td class="font-monospace">@log.IpAddress</td>
+                                        <td>
+                                            @if (log.Success)
+                                            {
+                                                <span class="badge bg-success">הצלחה ✓</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger">נכשל ✗</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private bool showSwitchModal = false;
+    private bool showLogsModal = false;
+    private bool isSubmittingLogin = false;
+    private bool isLoadingLogs = false;
+
+    private string loginUsername = string.Empty;
+    private string loginPassword = string.Empty;
+    private string? loginError;
+
+    private List<AgentModel> availableAgents = new();
+    private List<AgentLoginLogDto> loginLogs = new();
+
+    protected override void OnInitialized()
+    {
+        AgentState.OnChange += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        AgentState.OnChange -= StateHasChanged;
+    }
+
+    private async Task OpenSwitchAgentModal()
+    {
+        showSwitchModal = true;
+        loginError = null;
+        try
+        {
+            var uri = Nav.ToAbsoluteUri("api/agent/auth/agents").ToString();
+            availableAgents = await Http.GetFromJsonAsync<List<AgentModel>>(uri) ?? new();
+        }
+        catch { }
+    }
+
+    private async Task OpenLoginLogsModal()
+    {
+        showLogsModal = true;
+        isLoadingLogs = true;
+        try
+        {
+            var uri = Nav.ToAbsoluteUri("api/agent/auth/login-logs").ToString();
+            loginLogs = await Http.GetFromJsonAsync<List<AgentLoginLogDto>>(uri) ?? new();
+        }
+        catch { }
+        finally
+        {
+            isLoadingLogs = false;
+        }
+    }
+
+    private async Task HandleLoginAsync()
+    {
+        if (string.IsNullOrWhiteSpace(loginUsername) || string.IsNullOrWhiteSpace(loginPassword))
+        {
+            loginError = "נא למלא שם משתמש וסיסמה.";
+            return;
+        }
+
+        isSubmittingLogin = true;
+        loginError = null;
+
+        var loginBody = new AgentLoginDto
+        {
+            Username = loginUsername.Trim(),
+            Password = loginPassword
+        };
+
+        try
+        {
+            var uri = Nav.ToAbsoluteUri("api/agent/auth/login").ToString();
+            var res = await Http.PostAsJsonAsync(uri, loginBody);
+            var result = await res.Content.ReadFromJsonAsync<AgentAuthResponseDto>();
+
+            if (result != null && result.Success && result.Agent != null)
+            {
+                AgentState.SetCurrentAgent(result.Agent);
+                showSwitchModal = false;
+                loginUsername = string.Empty;
+                loginPassword = string.Empty;
+            }
+            else
+            {
+                loginError = result?.Message ?? "שם משתמש או סיסמה שגויים.";
+            }
+        }
+        catch (Exception ex)
+        {
+            loginError = $"שגיאת התחברות: {ex.Message}";
+        }
+        finally
+        {
+            isSubmittingLogin = false;
+        }
+    }
+
+    private void SelectAgentDirectly(AgentModel agent)
+    {
+        AgentState.SetCurrentAgent(agent);
+        showSwitchModal = false;
+    }
+
+    private void LogoutAgent()
+    {
+        AgentState.Logout();
+        Nav.NavigateTo("/login", replace: true);
+    }
+}

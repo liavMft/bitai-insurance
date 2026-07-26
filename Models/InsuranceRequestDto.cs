@@ -20,6 +20,10 @@ namespace BitAi.Insurance.Web.Models
         public int? DriverAge { get; set; }
         public int? LicenseYears { get; set; }
         public int? ClaimsLast3Years { get; set; }
+        public bool? ContinuousInsuranceLast3Years { get; set; }
+        public bool? HasClaimsLast3Years { get; set; }
+        public string? LicenseRevocationsLast3Years { get; set; }
+        public string? BodilyInjuryAccidentsLast3Years { get; set; }
 
         // Step 3 - פרטי הביטוח המבוקש
         public string? CoverageType { get; set; }

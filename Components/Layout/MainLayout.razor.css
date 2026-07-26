@@ -40,6 +40,38 @@ main {
 }
 
 /* =============================================
+   COLLAPSED SIDEBAR RAIL (shown when menu is hidden)
+   ============================================= */
+.sidebar-rail {
+    width: 44px;
+    min-width: 44px;
+    background: linear-gradient(160deg,
+        #0a5c36 0%,
+        #0d7a47 40%,
+        #0f8c52 70%,
+        #0a6e3f 100%);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 16px;
+    cursor: pointer;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
+    position: relative;
+    z-index: 10;
+    transition: filter 0.15s ease;
+}
+
+.sidebar-rail:hover {
+    filter: brightness(1.15);
+}
+
+.sidebar-rail-icon {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+/* =============================================
    CONTENT AREA
    ============================================= */
 article.content {
@@ -65,6 +97,12 @@ article.content {
         position: sticky;
         top: 0;
         overflow: hidden;
+    }
+
+    .sidebar-rail {
+        height: 100vh;
+        position: sticky;
+        top: 0;
     }
 
     .content {

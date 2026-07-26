@@ -49,3 +49,30 @@ h1:focus {
 .darker-border-checkbox.form-check-input {
     border-color: #929292;
 }
+
+/* Keep Fluent dialogs above layout sidebars/sticky containers */
+fluent-dialog-provider {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    pointer-events: none;
+}
+
+fluent-dialog-provider fluent-dialog {
+    pointer-events: auto;
+}
+
+fluent-dialog::part(positioning-region) {
+    z-index: 2147483001 !important;
+}
+
+fluent-dialog::part(overlay) {
+    z-index: 2147483002 !important;
+    background: rgba(16, 24, 40, 0.45);
+}
+
+fluent-dialog::part(control) {
+    z-index: 2147483003 !important;
+    max-height: 90vh;
+    overflow: auto;
+}

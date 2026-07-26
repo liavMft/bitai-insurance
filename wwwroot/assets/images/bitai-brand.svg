@@ -1,0 +1,91 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="96" y1="88" x2="416" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1396e6"/>
+      <stop offset="1" stop-color="#0b4ea2"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="156" y1="156" x2="356" y2="356" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34d5ff"/>
+      <stop offset="1" stop-color="#1f7fd6"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#35f0c8"/>
+      <stop offset="1" stop-color="#11b1ff"/>
+    </linearGradient>
+    <filter id="softShadow" x="0" y="0" width="512" height="512" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#07305f" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g opacity="0.95" stroke="#0e5aa6" stroke-width="6" stroke-linecap="round">
+    <circle cx="256" cy="256" r="182" fill="none" stroke-dasharray="220 22"/>
+    <circle cx="256" cy="256" r="162" fill="none" opacity="0.45"/>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <rect x="156" y="156" width="200" height="200" rx="28" fill="url(#chip)" stroke="#0b4ea2" stroke-width="10"/>
+    <rect x="176" y="176" width="160" height="160" rx="18" fill="url(#bg)" opacity="0.9"/>
+  </g>
+
+  <g stroke="#55e6ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95">
+    <path d="M196 196h120M196 228h120M196 260h120M196 292h120" opacity="0.55"/>
+    <path d="M208 176v-30M224 176v-24M240 176v-36M256 176v-24M272 176v-36M288 176v-24M304 176v-30"/>
+    <path d="M208 336v30M224 336v24M240 336v36M256 336v24M272 336v36M288 336v24M304 336v30"/>
+    <path d="M156 208h-30M156 224h-24M156 240h-36M156 256h-24M156 272h-36M156 288h-24M156 304h-30"/>
+    <path d="M356 208h30M356 224h24M356 240h36M356 256h24M356 272h36M356 288h24M356 304h30"/>
+  </g>
+
+  <g stroke="url(#accent)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M180 244l16-16 16 16 16-16 16 16 16-16 16 16 16-16 16 16" opacity="0.95"/>
+    <path d="M180 276l16 16 16-16 16 16 16-16 16 16 16-16 16 16 16-16" opacity="0.95"/>
+  </g>
+
+  <g transform="translate(0,0)">
+    <g transform="translate(112 136)">
+      <path d="M0 42h36l12 18h8c8 0 14 6 14 14v8H2V56c0-8 6-14 14-14Z" fill="#1f7fd6"/>
+      <rect x="8" y="50" width="20" height="10" rx="5" fill="#8defff"/>
+      <circle cx="16" cy="78" r="9" fill="#0c5aa6"/>
+      <circle cx="54" cy="78" r="9" fill="#0c5aa6"/>
+    </g>
+
+    <g transform="translate(356 116)">
+      <path d="M0 62l24-38 12 8 18-4 22 8 4 20-10 16H0Z" fill="#18c6c9"/>
+      <path d="M18 38h24l6 10H12l6-10Z" fill="#0b4ea2" opacity="0.55"/>
+      <path d="M24 24l34 22" stroke="#0b4ea2" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="50" cy="62" r="6" fill="#0b4ea2"/>
+    </g>
+
+    <g transform="translate(52 246)">
+      <circle cx="22" cy="52" r="18" fill="#14b7c9"/>
+      <circle cx="22" cy="52" r="10" fill="#0b4ea2"/>
+      <path d="M22 52l22-22h18l10 10h20" stroke="#0b4ea2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M56 30l12-12h14" stroke="#0b4ea2" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="94" cy="40" r="8" fill="#14b7c9"/>
+    </g>
+
+    <g transform="translate(350 254)">
+      <rect x="0" y="18" width="66" height="34" rx="6" fill="#1bb0df"/>
+      <rect x="10" y="10" width="26" height="14" rx="4" fill="#0b4ea2"/>
+      <rect x="8" y="26" width="24" height="8" rx="3" fill="#8defff"/>
+      <circle cx="16" cy="56" r="8" fill="#0b4ea2"/>
+      <circle cx="52" cy="56" r="8" fill="#0b4ea2"/>
+    </g>
+
+    <g transform="translate(126 360)">
+      <path d="M0 18h42l8 8h26v18H0V18Z" fill="#12a9a5"/>
+      <rect x="8" y="24" width="8" height="10" fill="#8defff"/>
+      <rect x="22" y="24" width="8" height="10" fill="#8defff"/>
+      <rect x="36" y="24" width="8" height="10" fill="#8defff"/>
+      <path d="M10 46h40" stroke="#0b4ea2" stroke-width="6" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(226 382)">
+      <circle cx="30" cy="16" r="16" fill="#1bb0df"/>
+      <path d="M14 48v-12c0-9 7-16 16-16s16 7 16 16v12" fill="#0b4ea2"/>
+      <path d="M0 48c6-10 16-16 30-16s24 6 30 16" fill="#0b4ea2"/>
+      <path d="M16 16h28" stroke="#8defff" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <text x="256" y="294" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="70" font-weight="800" fill="white" text-rendering="geometricPrecision">BitAi</text>
+</svg>

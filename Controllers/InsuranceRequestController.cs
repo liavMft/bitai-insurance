@@ -53,11 +53,23 @@ namespace BitAi.Insurance.Web.Controllers
             _logger.LogInformation("[{CorrelationId}] Saving insurance request for plate {Plate}, driver {Driver}, coverage {Coverage}",
                 correlationId, LogSanitizer.Sanitize(request.CarPlateNumber), LogSanitizer.Sanitize(request.DriverFullName), LogSanitizer.Sanitize(request.CoverageType));
 
+            using var conn = _db.CreateConnection();
+
+            // Ensure columns exist in database table
+            const string alterSql = @"
+                ALTER TABLE ""BitAi"".car_insurance_requests 
+                ADD COLUMN IF NOT EXISTS continuous_insurance_last_3_years BOOLEAN,
+                ADD COLUMN IF NOT EXISTS has_claims_last_3_years BOOLEAN,
+                ADD COLUMN IF NOT EXISTS license_revocations_last_3_years TEXT,
+                ADD COLUMN IF NOT EXISTS bodily_injury_accidents_last_3_years TEXT;";
+            await conn.ExecuteAsync(alterSql);
+
             const string sql = @"
                 INSERT INTO ""BitAi"".car_insurance_requests
                 (
                     car_plate_number, car_year, car_manufacturer, car_model, car_type,
                     driver_full_name, driver_phone, driver_email, driver_age, license_years, claims_last_3_years,
+                    continuous_insurance_last_3_years, has_claims_last_3_years, license_revocations_last_3_years, bodily_injury_accidents_last_3_years,
                     coverage_type, glass_coverage, roadside_assistance, replacement_car,
                     preferred_deductible, notes
                 )
@@ -65,12 +77,12 @@ namespace BitAi.Insurance.Web.Controllers
                 (
                     @CarPlateNumber, @CarYear, @CarManufacturer, @CarModel, @CarType,
                     @DriverFullName, @DriverPhone, @DriverEmail, @DriverAge, @LicenseYears, @ClaimsLast3Years,
+                    @ContinuousInsuranceLast3Years, @HasClaimsLast3Years, @LicenseRevocationsLast3Years, @BodilyInjuryAccidentsLast3Years,
                     @CoverageType, @GlassCoverage, @RoadsideAssistance, @ReplacementCar,
                     @PreferredDeductible, @Notes
                 )
                 RETURNING id;";
 
-            using var conn = _db.CreateConnection();
             var id = await conn.ExecuteScalarAsync<long>(sql, request);
 
             _logger.LogInformation("[{CorrelationId}] Insurance request saved successfully. ID: {Id}, Plate: {Plate}",

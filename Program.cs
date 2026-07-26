@@ -26,7 +26,17 @@ try
 
     // Add HttpClient and Controllers support
     builder.Services.AddHttpClient();
+    builder.Services.ConfigureHttpClientDefaults(httpBuilder =>
+    {
+        httpBuilder.ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+        {
+            ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
+        });
+    });
     builder.Services.AddControllers();
+
+    // Add Agent State Service
+    builder.Services.AddScoped<BitAi.Insurance.Web.Services.AgentStateService>();
 
     // Register Postgres Db and Fluent UI Components
     builder.Services.AddSingleton<PostgresDb>();

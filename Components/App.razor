@@ -15,12 +15,12 @@
     <!-- Blazor static styles and assemblies -->
     <link rel="stylesheet" href="app.css" />
     <link rel="stylesheet" href="BitAiFluent.styles.css" />
-    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="assets/images/bitai-brand.svg" />
     <HeadOutlet />
 </head>
 
 <body>
-    <Routes />
+    <Routes @rendermode="InteractiveServer" />
     
     <!-- jQuery and Bootstrap JS Bundle (Local) -->
     <script src="assets/js/jquery.min.js"></script>
@@ -31,7 +31,6 @@
     
     <!-- Custom Page logic scripts -->
     <script src="assets/js/app.js"></script>
-    <script src="assets/js/agent.js"></script>
     
     <script src="_framework/blazor.web.js"></script>
 
