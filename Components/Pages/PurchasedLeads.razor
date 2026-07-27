@@ -1,0 +1,385 @@
+@page "/purchased-leads"
+@using BitAi.Insurance.Web.Models
+@using BitAi.Insurance.Web.Services
+@using Microsoft.FluentUI.AspNetCore.Components
+@using System.Net.Http.Json
+@inject IStringLocalizer<SharedResource> L
+@inject HttpClient Http
+@inject NavigationManager Nav
+@inject AgentStateService AgentState
+@inject ILogger<PurchasedLeads> Logger
+@implements IDisposable
+
+<PageTitle>@L["PurchasedLeadsPageTitle"]</PageTitle>
+
+<div class="container purchased-leads-page my-1">
+    <fluent-card style="display:block;width:100%;border-radius:12px;border:1px solid #e2e8f0;background-color:white;" class="p-2 mb-2">
+        <div class="row align-items-center g-1">
+            <div class="col-md-6">
+                <h1 class="fw-bold text-dark fs-6 m-0">@L["PurchasedLeadsHeaderTitle"]</h1>
+                <p class="text-muted small m-0">@L["PurchasedLeadsHeaderSubtitle"]</p>
+            </div>
+            <div class="col-md-6 d-flex justify-content-end gap-2">
+                <div class="input-group input-group-sm" style="max-width: 360px;">
+                    <span class="input-group-text bg-light border-end-0 text-muted">🔍</span>
+                    <input type="text"
+                           class="form-control border-start-0 ps-0"
+                           @bind="searchText"
+                           @bind:event="oninput"
+                           @bind:after="OnFilterChanged"
+                           placeholder="@L["PurchasedLeadsSearchPlaceholder"]" />
+                </div>
+                <button class="btn btn-outline-secondary btn-sm px-2 fw-semibold" @onclick="LoadPurchasedLeadsAsync">@L["PurchasedLeadsRefresh"]</button>
+            </div>
+        </div>
+    </fluent-card>
+
+    @if (!string.IsNullOrWhiteSpace(statusMessage))
+    {
+        <div class="alert @statusMessageClass alert-dismissible fade show mb-2 small" role="alert">
+            @statusMessage
+            <button type="button" class="btn-close" @onclick="() => statusMessage = null"></button>
+        </div>
+    }
+
+    <fluent-card style="display:block;width:100%;border-radius:12px;border:1px solid #e2e8f0;overflow:hidden;background-color:white;" class="p-2">
+        @if (isLoading)
+        {
+            <div class="text-center py-4 text-muted small">
+                <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                @L["PurchasedLeadsLoading"]
+            </div>
+        }
+        else if (!FilteredRowsQuery.Any())
+        {
+            <div class="text-center py-4 text-muted small">@L["PurchasedLeadsNoRows"]</div>
+        }
+        else
+        {
+            <div class="compact-purchased-grid">
+                <FluentDataGrid Items="@FilteredRowsQuery"
+                                Pagination="@pagination"
+                                TGridItem="AgentPurchasedLeadDto"
+                                DisplayMode="DataGridDisplayMode.Table"
+                                GridTemplateColumns="0.9fr 0.8fr 1.2fr 1.2fr 0.9fr 0.9fr 0.9fr 0.8fr 0.9fr"
+                                style="width:100%;">
+
+                    <PropertyColumn Property="@(p => p.PurchasedAt)"
+                                    Title="@L["PurchasedLeadsPurchasedAt"]"
+                                    Format="dd/MM/yyyy HH:mm"
+                                    Sortable="true"
+                                    InitialSortDirection="SortDirection.Descending" />
+
+                    <TemplateColumn Title="@L["PurchasedLeadsPlate"]" Sortable="true" SortBy="@(GridSort<AgentPurchasedLeadDto>.ByAscending(p => p.CarPlateNumber))">
+                        <span class="badge bg-warning text-dark border border-dark px-2 py-1 fs-13 font-monospace">@context.CarPlateNumber</span>
+                    </TemplateColumn>
+
+                    <TemplateColumn Title="@L["PurchasedLeadsVehicle"]" Sortable="true" SortBy="@(GridSort<AgentPurchasedLeadDto>.ByAscending(p => p.CarManufacturer))">
+                        <div class="fw-bold">@context.CarManufacturer @context.CarModel</div>
+                        <div class="small text-muted">@(context.CarYear?.ToString() ?? "-") | @(context.CarType ?? L["AgentPassengerType"])</div>
+                    </TemplateColumn>
+
+                    <TemplateColumn Title="@L["PurchasedLeadsDriver"]" Sortable="true" SortBy="@(GridSort<AgentPurchasedLeadDto>.ByAscending(p => p.DriverFullName))">
+                        <div class="fw-bold">@context.DriverFullName</div>
+                        <div class="small text-muted">📞 @context.DriverPhone</div>
+                        @if (!string.IsNullOrWhiteSpace(context.DriverEmail))
+                        {
+                            <div class="small text-muted">✉ @context.DriverEmail</div>
+                        }
+                    </TemplateColumn>
+
+                    <TemplateColumn Title="@L["PurchasedLeadsCustomerData"]">
+                        <div class="small">@L["AgentAge"] @(context.DriverAge?.ToString() ?? "-")</div>
+                        <div class="small text-muted">@L["AgentLicenseYears"] @(context.LicenseYears?.ToString() ?? "-")</div>
+                        <div class="small text-muted">@L["AgentClaims"] @(context.HasClaimsLast3Years == true ? L["LeadSelectionYes"] : L["LeadSelectionNo"])</div>
+                        @if (!string.IsNullOrWhiteSpace(context.Notes))
+                        {
+                            <div class="small text-muted text-truncate" title="@context.Notes">📝 @context.Notes</div>
+                        }
+                    </TemplateColumn>
+
+                    <TemplateColumn Title="@L["PurchasedLeadsMandatoryOffer"]">
+                        @if (editingLeadId == context.PurchasedLeadId)
+                        {
+                            <input type="number" class="form-control form-control-sm" @bind="editMandatoryOfferAmount" min="0" step="1" />
+                        }
+                        else
+                        {
+                            <span>@FormatAmount(context.MandatoryOfferAmount)</span>
+                        }
+                    </TemplateColumn>
+
+                    <TemplateColumn Title="@L["PurchasedLeadsComprehensiveOffer"]">
+                        @if (editingLeadId == context.PurchasedLeadId)
+                        {
+                            <input type="number" class="form-control form-control-sm" @bind="editComprehensiveOfferAmount" min="0" step="1" />
+                        }
+                        else
+                        {
+                            <span>@FormatAmount(context.ComprehensiveOfferAmount)</span>
+                        }
+                    </TemplateColumn>
+
+                    <TemplateColumn Title="@L["PurchasedLeadsOfferGiven"]" Align="Align.Center">
+                        @if (editingLeadId == context.PurchasedLeadId)
+                        {
+                            <input type="checkbox" class="form-check-input" @bind="editOfferGiven" />
+                        }
+                        else
+                        {
+                            <span class="badge @(context.OfferGiven ? "bg-success-subtle text-success" : "bg-secondary-subtle text-secondary")">@(context.OfferGiven ? L["LeadSelectionYes"] : L["LeadSelectionNo"])</span>
+                        }
+                    </TemplateColumn>
+
+                    <TemplateColumn Title="@L["PurchasedLeadsCallBack"]" Align="Align.Center">
+                        @if (editingLeadId == context.PurchasedLeadId)
+                        {
+                            <input type="checkbox" class="form-check-input" @bind="editRemindToCallBack" />
+                        }
+                        else
+                        {
+                            <span class="badge @(context.RemindToCallBack ? "bg-warning text-dark" : "bg-secondary-subtle text-secondary")">@(context.RemindToCallBack ? L["LeadSelectionYes"] : L["LeadSelectionNo"])</span>
+                        }
+                    </TemplateColumn>
+
+                    <TemplateColumn Title="@L["PurchasedLeadsActions"]" Align="Align.Center">
+                        @if (editingLeadId == context.PurchasedLeadId)
+                        {
+                            <div class="d-flex justify-content-center gap-1">
+                                <button class="btn btn-success btn-sm px-2" @onclick="() => SaveRowAsync(context)" disabled="@isSaving">@L["PurchasedLeadsSave"]</button>
+                                <button class="btn btn-outline-secondary btn-sm px-2" @onclick="CancelEdit" disabled="@isSaving">@L["PurchasedLeadsCancel"]</button>
+                            </div>
+                        }
+                        else
+                        {
+                            <button class="btn btn-outline-primary btn-sm px-2" @onclick="() => StartEdit(context)">@L["PurchasedLeadsEdit"]</button>
+                        }
+                    </TemplateColumn>
+                </FluentDataGrid>
+            </div>
+
+            <div class="mt-2 d-flex justify-content-between align-items-center border-top pt-2 small">
+                <FluentPaginator State="@pagination" />
+                <div class="text-muted">@L["PurchasedLeadsTotalFound", FilteredRowsQuery.Count()]</div>
+            </div>
+        }
+    </fluent-card>
+</div>
+
+@code {
+    private List<AgentPurchasedLeadDto> rows = new();
+    private string searchText = string.Empty;
+    private bool isLoading = true;
+    private bool isSaving;
+    private string? statusMessage;
+    private string statusMessageClass = "alert-success";
+
+    private PaginationState pagination = new PaginationState { ItemsPerPage = 12 };
+
+    private long? editingLeadId;
+    private decimal? editMandatoryOfferAmount;
+    private decimal? editComprehensiveOfferAmount;
+    private bool editOfferGiven;
+    private bool editRemindToCallBack;
+
+    protected override async Task OnInitializedAsync()
+    {
+        AgentState.OnChange += OnAgentChanged;
+
+        if (!AgentState.IsLoggedIn || AgentState.CurrentAgent == null)
+        {
+            Nav.NavigateTo("/login");
+            return;
+        }
+
+        await LoadPurchasedLeadsAsync();
+    }
+
+    public void Dispose()
+    {
+        AgentState.OnChange -= OnAgentChanged;
+    }
+
+    private async void OnAgentChanged()
+    {
+        try
+        {
+            await LoadPurchasedLeadsAsync();
+            await InvokeAsync(StateHasChanged);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "PurchasedLeads.OnAgentChanged failed");
+        }
+    }
+
+    private IQueryable<AgentPurchasedLeadDto> FilteredRowsQuery
+    {
+        get
+        {
+            var q = rows.AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(searchText))
+            {
+                var term = searchText.Trim().ToLowerInvariant();
+                q = q.Where(r =>
+                    (r.DriverFullName != null && r.DriverFullName.ToLower().Contains(term)) ||
+                    (r.DriverPhone != null && r.DriverPhone.ToLower().Contains(term)) ||
+                    (r.CarPlateNumber != null && r.CarPlateNumber.ToLower().Contains(term)) ||
+                    (r.CarManufacturer != null && r.CarManufacturer.ToLower().Contains(term)) ||
+                    (r.CarModel != null && r.CarModel.ToLower().Contains(term))
+                );
+            }
+
+            return q;
+        }
+    }
+
+    private async Task LoadPurchasedLeadsAsync()
+    {
+        if (AgentState.CurrentAgent == null)
+        {
+            Nav.NavigateTo("/login");
+            return;
+        }
+
+        isLoading = true;
+        statusMessage = null;
+
+        try
+        {
+            var agentName = Uri.EscapeDataString(AgentState.CurrentAgent.FullName);
+            var uri = Nav.ToAbsoluteUri($"api/agent/purchased-leads-full/{agentName}").ToString();
+            var data = await Http.GetFromJsonAsync<List<AgentPurchasedLeadDto>>(uri);
+            rows = (data ?? new List<AgentPurchasedLeadDto>())
+                .OrderByDescending(r => r.PurchasedAt)
+                .ToList();
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "PurchasedLeads.LoadPurchasedLeadsAsync failed");
+            statusMessage = L["PurchasedLeadsLoadError", ex.Message];
+            statusMessageClass = "alert-danger";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void StartEdit(AgentPurchasedLeadDto row)
+    {
+        editingLeadId = row.PurchasedLeadId;
+        editMandatoryOfferAmount = row.MandatoryOfferAmount;
+        editComprehensiveOfferAmount = row.ComprehensiveOfferAmount;
+        editOfferGiven = row.OfferGiven;
+        editRemindToCallBack = row.RemindToCallBack;
+    }
+
+    private void CancelEdit()
+    {
+        editingLeadId = null;
+    }
+
+    private async Task SaveRowAsync(AgentPurchasedLeadDto row)
+    {
+        if (AgentState.CurrentAgent == null)
+        {
+            Nav.NavigateTo("/login");
+            return;
+        }
+
+        isSaving = true;
+        statusMessage = null;
+
+        var payload = new UpdatePurchasedLeadOfferDto
+        {
+            AgentName = AgentState.CurrentAgent.FullName,
+            MandatoryOfferAmount = editMandatoryOfferAmount,
+            ComprehensiveOfferAmount = editComprehensiveOfferAmount,
+            OfferGiven = editOfferGiven,
+            RemindToCallBack = editRemindToCallBack
+        };
+
+        try
+        {
+            var uri = Nav.ToAbsoluteUri($"api/agent/purchased-leads/{row.PurchasedLeadId}").ToString();
+            var res = await Http.PutAsJsonAsync(uri, payload);
+
+            if (!res.IsSuccessStatusCode)
+            {
+                var err = await res.Content.ReadAsStringAsync();
+                statusMessage = L["PurchasedLeadsSaveError", err];
+                statusMessageClass = "alert-danger";
+                return;
+            }
+
+            row.MandatoryOfferAmount = editMandatoryOfferAmount;
+            row.ComprehensiveOfferAmount = editComprehensiveOfferAmount;
+            row.OfferGiven = editOfferGiven;
+            row.RemindToCallBack = editRemindToCallBack;
+
+            editingLeadId = null;
+            statusMessage = L["PurchasedLeadsSaveSuccess"];
+            statusMessageClass = "alert-success";
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "PurchasedLeads.SaveRowAsync failed for PurchasedLeadId {PurchasedLeadId}", row.PurchasedLeadId);
+            statusMessage = L["PurchasedLeadsSaveError", ex.Message];
+            statusMessageClass = "alert-danger";
+        }
+        finally
+        {
+            isSaving = false;
+        }
+    }
+
+    private void OnFilterChanged()
+    {
+        StateHasChanged();
+    }
+
+    private static string FormatAmount(decimal? amount)
+    {
+        return amount.HasValue ? $"{amount.Value:0} ₪" : "-";
+    }
+}
+
+<style>
+    .purchased-leads-page .form-label {
+        font-size: 0.74rem;
+        margin-bottom: 0.2rem;
+    }
+
+    .purchased-leads-page .form-control-sm,
+    .purchased-leads-page .form-select-sm,
+    .purchased-leads-page .input-group-sm .form-control,
+    .purchased-leads-page .input-group-sm .input-group-text {
+        min-height: 30px;
+        padding-top: 0.25rem;
+        padding-bottom: 0.25rem;
+        font-size: 0.78rem;
+    }
+
+    .compact-purchased-grid {
+        font-size: 0.8rem;
+    }
+
+    .compact-purchased-grid table {
+        font-size: 0.79rem;
+    }
+
+    .compact-purchased-grid th,
+    .compact-purchased-grid td {
+        padding-top: 0.3rem !important;
+        padding-bottom: 0.3rem !important;
+        padding-left: 0.4rem !important;
+        padding-right: 0.4rem !important;
+        vertical-align: middle;
+    }
+
+    .compact-purchased-grid .badge {
+        font-size: 0.7rem;
+    }
+</style>

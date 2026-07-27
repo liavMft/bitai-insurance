@@ -35,6 +35,13 @@
         @L["NavLeadSelection"]
     </FluentNavLink>
 
+    <FluentNavLink Href="/purchased-leads"
+                   OnClick="HandleNavigateAsync"
+                   Icon="@(new Regular.Size20.PeopleTeam())"
+                   IconColor="Microsoft.FluentUI.AspNetCore.Components.Color.Accent">
+        @L["NavPurchasedLeads"]
+    </FluentNavLink>
+
     <FluentNavLink Href="/insured"
                    OnClick="HandleNavigateAsync"
                    Icon="@(new Regular.Size20.VehicleCar())"

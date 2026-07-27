@@ -30,6 +30,9 @@
   <data name="NavLeadSelection" xml:space="preserve">
     <value>סוכנים - בחירת לידים</value>
   </data>
+  <data name="NavPurchasedLeads" xml:space="preserve">
+    <value>לידים שנרכשו</value>
+  </data>
   <data name="NavInsured" xml:space="preserve">
     <value>מבוטחים</value>
   </data>
@@ -351,4 +354,28 @@
   <data name="HomeWaitingBidsSubtitle" xml:space="preserve"><value>סוכני הביטוח במאגר בוחנים כעת את מפרט הרכב וההיסטוריה שלך.</value></data>
   <data name="HomeNewRequest" xml:space="preserve"><value>הגש בקשה חדשה 🔄</value></data>
   <data name="HomeFooter" xml:space="preserve"><value>© 2026 BitAi Fluent Insurance. כל הזכויות שמורות.</value></data>
+  <data name="PurchasedLeadsPageTitle" xml:space="preserve"><value>BitAi - לידים שנרכשו</value></data>
+  <data name="PurchasedLeadsHeaderTitle" xml:space="preserve"><value>לידים שנרכשו</value></data>
+  <data name="PurchasedLeadsHeaderSubtitle" xml:space="preserve"><value>ניהול לידים שנרכשו ועדכון הצעות מחיר ומעקב שיחות.</value></data>
+  <data name="PurchasedLeadsSearchPlaceholder" xml:space="preserve"><value>חיפוש לפי שם לקוח, טלפון, לוחית, יצרן או דגם...</value></data>
+  <data name="PurchasedLeadsRefresh" xml:space="preserve"><value>רענן 🔄</value></data>
+  <data name="PurchasedLeadsLoading" xml:space="preserve"><value>טוען לידים שנרכשו...</value></data>
+  <data name="PurchasedLeadsNoRows" xml:space="preserve"><value>לא נמצאו לידים שנרכשו עבור הסוכן הנוכחי.</value></data>
+  <data name="PurchasedLeadsPurchasedAt" xml:space="preserve"><value>זמן רכישה</value></data>
+  <data name="PurchasedLeadsPlate" xml:space="preserve"><value>לוחית</value></data>
+  <data name="PurchasedLeadsVehicle" xml:space="preserve"><value>רכב</value></data>
+  <data name="PurchasedLeadsDriver" xml:space="preserve"><value>לקוח</value></data>
+  <data name="PurchasedLeadsCustomerData" xml:space="preserve"><value>נתוני לקוח</value></data>
+  <data name="PurchasedLeadsMandatoryOffer" xml:space="preserve"><value>הצעת חובה (₪)</value></data>
+  <data name="PurchasedLeadsComprehensiveOffer" xml:space="preserve"><value>הצעת מקיף (₪)</value></data>
+  <data name="PurchasedLeadsOfferGiven" xml:space="preserve"><value>ניתנה הצעה</value></data>
+  <data name="PurchasedLeadsCallBack" xml:space="preserve"><value>תזכורת חזרה</value></data>
+  <data name="PurchasedLeadsActions" xml:space="preserve"><value>פעולות</value></data>
+  <data name="PurchasedLeadsEdit" xml:space="preserve"><value>עריכה</value></data>
+  <data name="PurchasedLeadsSave" xml:space="preserve"><value>שמור</value></data>
+  <data name="PurchasedLeadsCancel" xml:space="preserve"><value>ביטול</value></data>
+  <data name="PurchasedLeadsTotalFound" xml:space="preserve"><value>סה"כ {0} לידים</value></data>
+  <data name="PurchasedLeadsLoadError" xml:space="preserve"><value>שגיאה בטעינת הלידים שנרכשו: {0}</value></data>
+  <data name="PurchasedLeadsSaveError" xml:space="preserve"><value>שגיאה בשמירת הרשומה: {0}</value></data>
+  <data name="PurchasedLeadsSaveSuccess" xml:space="preserve"><value>הרשומה נשמרה בהצלחה.</value></data>
 </root>
