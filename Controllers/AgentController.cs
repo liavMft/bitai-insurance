@@ -13,10 +13,37 @@ namespace BitAi.Insurance.Web.Controllers
         private readonly PostgresDb _db;
         private readonly ILogger<AgentController> _logger;
 
+        private const string PurchasedLeadsSchemaSql = @"
+            CREATE TABLE IF NOT EXISTS ""BitAi"".agent_purchased_leads (
+                id BIGSERIAL PRIMARY KEY,
+                request_id BIGINT NOT NULL,
+                agent_name TEXT NOT NULL,
+                company_name TEXT,
+                purchased_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+                offer_mandatory_amount NUMERIC,
+                offer_comprehensive_amount NUMERIC,
+                offer_given BOOLEAN DEFAULT FALSE,
+                remind_to_callback BOOLEAN DEFAULT FALSE,
+                updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+                CONSTRAINT idx_agent_req UNIQUE(request_id, agent_name)
+            );
+
+            ALTER TABLE ""BitAi"".agent_purchased_leads
+            ADD COLUMN IF NOT EXISTS offer_mandatory_amount NUMERIC,
+            ADD COLUMN IF NOT EXISTS offer_comprehensive_amount NUMERIC,
+            ADD COLUMN IF NOT EXISTS offer_given BOOLEAN DEFAULT FALSE,
+            ADD COLUMN IF NOT EXISTS remind_to_callback BOOLEAN DEFAULT FALSE,
+            ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP;";
+
         public AgentController(PostgresDb db, ILogger<AgentController> logger)
         {
             _db = db;
             _logger = logger;
+        }
+
+        private static Task EnsurePurchasedLeadsSchemaAsync(System.Data.IDbConnection conn)
+        {
+            return conn.ExecuteAsync(PurchasedLeadsSchemaSql);
         }
 
         // Retrieves all quote requests for the agent dashboard
@@ -217,16 +244,6 @@ namespace BitAi.Insurance.Web.Controllers
             _logger.LogInformation("[{CorrelationId}] Purchasing {Count} leads for agent {Agent} from {Company}",
                 correlationId, purchase.RequestIds.Count, LogSanitizer.Sanitize(purchase.AgentName), LogSanitizer.Sanitize(purchase.CompanyName));
 
-            const string createTableSql = @"
-                CREATE TABLE IF NOT EXISTS ""BitAi"".agent_purchased_leads (
-                    id BIGSERIAL PRIMARY KEY,
-                    request_id BIGINT NOT NULL,
-                    agent_name TEXT NOT NULL,
-                    company_name TEXT,
-                    purchased_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
-                    CONSTRAINT idx_agent_req UNIQUE(request_id, agent_name)
-                );";
-
             const string insertSql = @"
                 INSERT INTO ""BitAi"".agent_purchased_leads (request_id, agent_name, company_name)
                 VALUES (@RequestId, @AgentName, @CompanyName)
@@ -235,7 +252,7 @@ namespace BitAi.Insurance.Web.Controllers
             try
             {
                 using var conn = _db.CreateConnection();
-                await conn.ExecuteAsync(createTableSql);
+                await EnsurePurchasedLeadsSchemaAsync(conn);
 
                 int purchasedCount = 0;
                 foreach (var reqId in purchase.RequestIds)
@@ -264,16 +281,6 @@ namespace BitAi.Insurance.Web.Controllers
             var correlationId = HttpContext.Items["CorrelationId"]?.ToString();
             _logger.LogInformation("[{CorrelationId}] Fetching purchased lead IDs for agent {Agent}", correlationId, LogSanitizer.Sanitize(agentName));
 
-            const string createTableSql = @"
-                CREATE TABLE IF NOT EXISTS ""BitAi"".agent_purchased_leads (
-                    id BIGSERIAL PRIMARY KEY,
-                    request_id BIGINT NOT NULL,
-                    agent_name TEXT NOT NULL,
-                    company_name TEXT,
-                    purchased_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
-                    CONSTRAINT idx_agent_req UNIQUE(request_id, agent_name)
-                );";
-
             const string sql = @"
                 SELECT request_id 
                 FROM ""BitAi"".agent_purchased_leads 
@@ -282,7 +289,7 @@ namespace BitAi.Insurance.Web.Controllers
             try
             {
                 using var conn = _db.CreateConnection();
-                await conn.ExecuteAsync(createTableSql);
+                await EnsurePurchasedLeadsSchemaAsync(conn);
                 var purchasedIds = await conn.QueryAsync<long>(sql, new { AgentName = agentName });
                 return Ok(purchasedIds);
             }
@@ -290,6 +297,119 @@ namespace BitAi.Insurance.Web.Controllers
             {
                 _logger.LogError(ex, "[{CorrelationId}] Database error during GetPurchasedLeadIds", correlationId);
                 return Ok(Array.Empty<long>());
+            }
+        }
+
+        // Retrieves full purchased lead rows for a given agent
+        [HttpGet("purchased-leads-full/{agentName}")]
+        public async Task<IActionResult> GetPurchasedLeadsFull(string agentName)
+        {
+            var correlationId = HttpContext.Items["CorrelationId"]?.ToString();
+            _logger.LogInformation("[{CorrelationId}] Fetching full purchased leads for agent {Agent}", correlationId, LogSanitizer.Sanitize(agentName));
+
+            const string sql = @"
+                SELECT
+                    apl.id as PurchasedLeadId,
+                    apl.request_id as RequestId,
+                    apl.agent_name as AgentName,
+                    apl.company_name as CompanyName,
+                    apl.purchased_at as PurchasedAt,
+                    apl.offer_mandatory_amount as MandatoryOfferAmount,
+                    apl.offer_comprehensive_amount as ComprehensiveOfferAmount,
+                    apl.offer_given as OfferGiven,
+                    apl.remind_to_callback as RemindToCallBack,
+                    apl.updated_at as UpdatedAt,
+
+                    cir.created_at as LeadCreatedAt,
+                    cir.car_plate_number as CarPlateNumber,
+                    cir.car_year as CarYear,
+                    cir.car_manufacturer as CarManufacturer,
+                    cir.car_model as CarModel,
+                    cir.car_type as CarType,
+                    cir.driver_full_name as DriverFullName,
+                    cir.driver_phone as DriverPhone,
+                    cir.driver_email as DriverEmail,
+                    cir.driver_age as DriverAge,
+                    cir.license_years as LicenseYears,
+                    cir.claims_last_3_years as ClaimsLast3Years,
+                    cir.continuous_insurance_last_3_years as ContinuousInsuranceLast3Years,
+                    cir.has_claims_last_3_years as HasClaimsLast3Years,
+                    cir.license_revocations_last_3_years as LicenseRevocationsLast3Years,
+                    cir.bodily_injury_accidents_last_3_years as BodilyInjuryAccidentsLast3Years,
+                    cir.coverage_type as CoverageType,
+                    cir.glass_coverage as GlassCoverage,
+                    cir.roadside_assistance as RoadsideAssistance,
+                    cir.replacement_car as ReplacementCar,
+                    cir.preferred_deductible as PreferredDeductible,
+                    cir.notes as Notes
+                FROM ""BitAi"".agent_purchased_leads apl
+                INNER JOIN ""BitAi"".car_insurance_requests cir ON cir.id = apl.request_id
+                WHERE LOWER(apl.agent_name) = LOWER(@AgentName)
+                ORDER BY apl.purchased_at DESC;";
+
+            try
+            {
+                using var conn = _db.CreateConnection();
+                await EnsurePurchasedLeadsSchemaAsync(conn);
+                var rows = await conn.QueryAsync<AgentPurchasedLeadDto>(sql, new { AgentName = agentName });
+                return Ok(rows);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "[{CorrelationId}] Database error during GetPurchasedLeadsFull", correlationId);
+                return Ok(Array.Empty<AgentPurchasedLeadDto>());
+            }
+        }
+
+        // Updates offer/callback workflow fields for a purchased lead row
+        [HttpPut("purchased-leads/{purchasedLeadId:long}")]
+        public async Task<IActionResult> UpdatePurchasedLeadOffer(long purchasedLeadId, [FromBody] UpdatePurchasedLeadOfferDto update)
+        {
+            var correlationId = HttpContext.Items["CorrelationId"]?.ToString();
+
+            if (update is null || string.IsNullOrWhiteSpace(update.AgentName))
+            {
+                return BadRequest("Agent name is required.");
+            }
+
+            const string sql = @"
+                UPDATE ""BitAi"".agent_purchased_leads
+                SET
+                    offer_mandatory_amount = @MandatoryOfferAmount,
+                    offer_comprehensive_amount = @ComprehensiveOfferAmount,
+                    offer_given = @OfferGiven,
+                    remind_to_callback = @RemindToCallBack,
+                    updated_at = CURRENT_TIMESTAMP
+                WHERE id = @PurchasedLeadId
+                  AND LOWER(agent_name) = LOWER(@AgentName)
+                RETURNING id;";
+
+            try
+            {
+                using var conn = _db.CreateConnection();
+                await EnsurePurchasedLeadsSchemaAsync(conn);
+
+                var updatedId = await conn.ExecuteScalarAsync<long?>(sql, new
+                {
+                    PurchasedLeadId = purchasedLeadId,
+                    update.AgentName,
+                    update.MandatoryOfferAmount,
+                    update.ComprehensiveOfferAmount,
+                    update.OfferGiven,
+                    update.RemindToCallBack
+                });
+
+                if (updatedId is null)
+                {
+                    return NotFound("Purchased lead row not found for this agent.");
+                }
+
+                return Ok(new { success = true, id = updatedId.Value });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "[{CorrelationId}] Database error during UpdatePurchasedLeadOffer for row {PurchasedLeadId}", correlationId, purchasedLeadId);
+                return BadRequest($"Database error: {ex.Message}");
             }
         }
 
