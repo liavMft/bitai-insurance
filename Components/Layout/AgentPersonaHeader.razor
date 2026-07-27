@@ -8,26 +8,25 @@
 @inject NavigationManager Nav
 @implements IDisposable
 
-<div class="agent-header-strip bg-secondary bg-opacity-25 border-bottom px-4 py-3 d-flex justify-content-between align-items-center shadow-sm">
+<div class="agent-header-strip bg-secondary bg-opacity-25 border-bottom px-3 py-1.5 d-flex justify-content-between align-items-center shadow-sm">
     <div class="d-flex align-items-center gap-3">
         <FluentPersona Name="@AgentState.CurrentAgent.FullName"
                        Status="PresenceStatus.Available"
                        StatusTitle="@L["HeaderActiveNow"]"
                        SecondaryText="@AgentState.CurrentAgent.AgentCompany"
-                       AvatarSize="PersonaAvatarSize.Size72"
-                       style="font-size: 1.2rem; font-weight: 700;">
+                       AvatarSize="PersonaAvatarSize.Size40">
         </FluentPersona>
-        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 fs-6 rounded-pill fw-bold">@L["HeaderActiveAgent"]</span>
+        <span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1 small rounded-pill fw-bold" style="font-size: 0.75rem;">@L["HeaderActiveAgent"]</span>
     </div>
 
     <div class="d-flex gap-2 align-items-center">
-        <button class="btn btn-sm btn-outline-secondary px-3 fw-bold" @onclick="OpenLoginLogsModal">
+        <button class="btn btn-sm btn-outline-secondary px-2.5 py-1 fw-bold" style="font-size: 0.8rem;" @onclick="OpenLoginLogsModal">
             @L["HeaderLoginLogs"]
         </button>
-        <button class="btn btn-sm btn-primary px-3 fw-bold" @onclick="OpenSwitchAgentModal">
+        <button class="btn btn-sm btn-primary px-2.5 py-1 fw-bold" style="font-size: 0.8rem;" @onclick="OpenSwitchAgentModal">
             @L["HeaderSwitchAgent"]
         </button>
-        <button class="btn btn-sm btn-outline-danger px-3 fw-bold" @onclick="LogoutAgent">
+        <button class="btn btn-sm btn-outline-danger px-2.5 py-1 fw-bold" style="font-size: 0.8rem;" @onclick="LogoutAgent">
             @L["HeaderLogout"]
         </button>
     </div>

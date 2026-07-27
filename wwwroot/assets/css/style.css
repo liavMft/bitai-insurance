@@ -447,25 +447,24 @@ footer {
 
 /* Agent Header & Persona Logo Enhancements */
 .agent-header-strip {
-    min-height: 80px;
     background: #ffffff;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
 }
 
 .agent-header-strip fluent-persona {
-    font-size: 1.25rem;
-    font-weight: 700;
-    --avatar-size: 72px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    --avatar-size: 40px;
 }
 
 .agent-header-strip fluent-persona::part(avatar),
 .agent-header-strip fluent-avatar {
-    width: 72px !important;
-    height: 72px !important;
-    min-width: 72px !important;
-    min-height: 72px !important;
-    font-size: 2rem !important;
-    box-shadow: 0 4px 12px rgba(0, 120, 212, 0.2);
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    font-size: 1.25rem !important;
+    box-shadow: 0 2px 6px rgba(0, 120, 212, 0.15);
     border-radius: 50%;
 }
 
